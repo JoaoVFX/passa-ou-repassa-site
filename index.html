@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passa ou Repassa do Natal Bíblico — 100 perguntas para jogar na ceia</title>
+<meta name="description" content="Quem sabe mais sobre o Natal de verdade: as crianças ou os adultos? 100 perguntas sobre o nascimento de Jesus em cards para imprimir em A4, com resposta e versículo.">
+<meta property="og:title" content="Passa ou Repassa do Natal Bíblico">
+<meta property="og:description" content="Quem sabe mais sobre o Natal de verdade: as crianças ou os adultos? 100 perguntas com resposta e versículo para jogar na ceia.">
+<meta property="og:image" content="imagens-do-site/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#B8232F">
+<link rel="icon" href="imagens-do-site/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@1,600&display=swap" rel="stylesheet">
+<!-- PIXEL / TAGS DE RASTREAMENTO: cole aqui o Pixel da Meta e outras tags -->
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  /* ========== DIREÇÃO VISUAL ========== */
+  :root{
+    --night:#123F27; --night-2:#1C5E3A; --night-3:#24724A; --star-blue:#1E3570;
+    --gold:#F2C94C; --gold-2:#C9952B; --gold-soft:rgba(242,201,76,.16);
+    --green:#2E7D4F; --green-2:#256B42; --red:#B8232F; --red-deep:#8E1B25;
+    --cream:#FBF7EC; --cream-2:#F4ECD8; --paper:#FFFDF7;
+    --text:#2A241F; --muted:#615B51; --line:#E6DCC4;
+    --accent:#C42530; --accent-hover:#D3333E; --accent-deep:#8E1B25; --on-accent:#fff;
+    --radius:22px; --radius-sm:14px; --maxw:720px;
+    --font-title:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --font-serif:'Lora',Georgia,serif;
+    --base:17px;
+    --ease:cubic-bezier(.22,1,.36,1); --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
+    --dur:.6s; --stagger:80ms; --shift:18px;
+    --team-kids:#4CC07A; --team-adults:#E2434F;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  body{background:var(--cream);color:var(--text);font-family:var(--font-body);font-size:var(--base);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  a,button,summary{touch-action:manipulation}
+  .btn,button,.faq summary{-webkit-user-select:none;user-select:none}
+  :focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  section{padding:64px 0;position:relative;scroll-margin-top:40px;background:var(--cream)}
+  h1,h2,h3{font-family:var(--font-title);font-weight:700}
+  h1{font-size:clamp(1.9rem,8.4vw,2.9rem);line-height:1.08;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,7.4vw,2.4rem);line-height:1.08;letter-spacing:-.015em;text-align:center;margin-bottom:14px;color:var(--night);text-wrap:balance}
+  h2 em{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--red);letter-spacing:-.01em}
+  .dark h2 em,.redband h2 em{color:var(--gold)}
+  h3{font-size:1.15rem;line-height:1.25;color:var(--night)}
+  .serif{font-family:var(--font-serif);font-style:italic;font-weight:600}
+  /* Rótulo de seção: tipografia, não pílula */
+  .pill{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;margin:0 auto 14px;font-size:.74rem;font-weight:900;letter-spacing:.13em;text-wrap:balance;text-transform:uppercase;color:var(--red);text-align:center}
+  .pill::before,.pill::after{content:"";flex:0 0 22px;height:1px;background:currentColor;opacity:.45}
+  .lead{color:var(--muted);text-align:center;max-width:560px;margin:0 auto 28px;text-wrap:pretty}
+  .dark{background:var(--night);color:#fff}
+  .dark h2,.dark h3{color:#fff}
+  .dark .lead{color:#D3E6D8}
+  .dark .pill{color:var(--gold)}
+  .tint{background:var(--cream-2)}
+  /* Seções como folhas empilhadas: cada uma sobe por cima da anterior */
+  .sheet{border-radius:30px 30px 0 0;margin-top:-30px;z-index:1;box-shadow:0 -18px 34px -26px rgba(10,30,18,.55)}
+  /* Textura de papel nas áreas escuras (estática) */
+  .grain::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.06;mix-blend-mode:overlay;pointer-events:none;border-radius:inherit}
+  .grain > .wrap{position:relative;z-index:1}
+
+  /* ---------- Motion: entradas (uma vez, só transform/opacity) ---------- */
+  /* Cada tipo de elemento tem a sua entrada: título sai do foco, card é "dado" na mesa, imagem é revelada. */
+  .js [data-reveal]{opacity:0;transform:translateY(var(--shift));transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),filter var(--dur) var(--ease),clip-path .9s var(--ease);transition-delay:var(--t,calc(var(--d,0) * var(--stagger)))}
+  .js [data-reveal="scale"]{transform:scale(.95)}
+  .js [data-reveal="fade"]{transform:none}
+  .js h2[data-reveal],.js [data-reveal="title"]{transform:translateY(.32em);filter:blur(5px)}
+  .js [data-reveal="deal"]{transform:translateY(34px) rotate(var(--rot,-3deg)) scale(.96)}
+  .js [data-reveal="clip"]{opacity:1;transform:scale(1.04);clip-path:inset(14% 10% 14% 10% round 26px)}
+  .js [data-reveal].in{opacity:1;transform:none;filter:none}
+  .js [data-reveal="clip"].in{clip-path:inset(0 0 0 0 round 0px)}
+
+  /* ---------- Barra do topo ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:.86rem;line-height:1.3;padding:9px 14px calc(9px);padding-top:calc(9px + env(safe-area-inset-top,0px))}
+  .topbar b{font-weight:900;color:var(--gold)}
+
+  /* ---------- Botões ---------- */
+  .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:14px 20px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:var(--font-body);font-weight:900;font-size:1.02rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;text-align:center;border:0;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s;box-shadow:0 0 0 3px rgba(242,201,76,.0),0 4px 0 var(--accent-deep),0 14px 26px -12px rgba(196,37,48,.85)}
+  .dark .btn{box-shadow:0 0 0 2px rgba(242,201,76,.55),0 4px 0 #6E141C,0 16px 30px -12px rgba(0,0,0,.7)}
+  .btn:active{transform:translateY(2px) scale(.98)}
+  .btn .arrow{transition:transform .2s var(--ease-out)}
+  .btn-ghost{background:var(--paper);color:var(--night);border:2px solid var(--night-2);box-shadow:0 4px 0 var(--night-2)}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{background:var(--accent-hover)}
+    .btn:hover .arrow{transform:translateX(4px)}
+    .btn-ghost:hover{background:#fff}
+  }
+  .btn-shine::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg) translateX(-150%);animation:shine 6s var(--ease-in-out) 2.2s infinite;pointer-events:none}
+  @keyframes shine{0%{transform:skewX(-20deg) translateX(-150%)}14%,100%{transform:skewX(-20deg) translateX(330%)}}
+  .cta-block{max-width:460px;margin:28px auto 0}
+  .seals{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:.84rem;font-weight:700;color:var(--muted)}
+  .dark .seals,.hero .seals{color:#D3E6D8}
+  .seals span::before{content:"✦ ";color:var(--gold-2)}
+  .dark .seals span::before,.hero .seals span::before{color:var(--gold)}
+
+  /* ---------- Toques de Natal ---------- */
+  .candy{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,#FFF8EC 12px 24px)}
+  .lights{display:flex;justify-content:space-between;max-width:420px;margin:0 auto 14px;padding:0 6px;position:relative}
+  .lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:12px;border-top:2px solid rgba(255,255,255,.22);border-radius:50%}
+  .lights i{width:9px;height:12px;border-radius:50% 50% 45% 45%;margin-top:8px;background:var(--red);box-shadow:0 0 10px 2px rgba(255,90,90,.55);animation:bulb 3.2s ease-in-out infinite}
+  .lights i:nth-child(3n+2){background:var(--gold);box-shadow:0 0 10px 2px rgba(242,201,76,.6);animation-delay:-1.1s}
+  .lights i:nth-child(3n){background:#4CC07A;box-shadow:0 0 10px 2px rgba(76,192,122,.55);animation-delay:-2.2s}
+  @keyframes bulb{0%,100%{opacity:1}50%{opacity:.45}}
+  .redband{background:radial-gradient(110% 60% at 50% 0%,var(--red) 0%,var(--red-deep) 70%);color:#fff}
+  .redband h2{color:#fff}
+  .redband .lead{color:#FBE3E3}
+  .redband .only{background:var(--gold);color:var(--red-deep)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(120% 70% at 50% 0%,var(--night-2) 0%,var(--night) 62%);color:#fff;text-align:center;padding:30px 0 0;overflow:hidden}
+  .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(70% 42% at 50% 34%,transparent 55%,#000 85%);mask-image:radial-gradient(70% 42% at 50% 34%,transparent 55%,#000 85%)}
+  .sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 4s ease-in-out infinite}
+  .sky i:nth-child(3n){background:var(--gold);width:4px;height:4px}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+  .hero .wrap{position:relative}
+  [hidden]{display:none!important}
+  .star{display:block;width:46px;height:46px;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(242,201,76,.75));animation:glowstar 4s ease-in-out infinite}
+  @keyframes glowstar{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.07);opacity:1}}
+  .hero .tag{display:inline-block;font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--gold);font-size:1.02rem;margin-bottom:10px}
+  /* Título como placar: cada time com a sua cor, como as placas do jogo */
+  .hero h1{color:#fff;font-size:clamp(2.3rem,10.3vw,3.5rem);line-height:1.02;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+  .hero h1 .line{display:block;overflow:hidden;padding:0 .08em .16em;margin-bottom:-.1em}
+  .hero h1 .line > span{display:inline-block}
+  .hero h1 .team{position:relative;isolation:isolate;font-weight:inherit}
+  .hero h1 .l2 .team{color:var(--gold)}
+  .hero h1 small{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:.62em;color:#E9F3EC;letter-spacing:0;margin-right:.12em}
+  .hero h1 .team::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.03em;height:.17em;border-radius:99px;background:var(--team-kids);opacity:.9;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease-out) .74s}
+  .hero h1 .l2 .team::after{background:var(--team-adults);transition-delay:.86s}
+  .js .hero h1 .line > span{transform:translateY(112%);transition:transform .85s var(--ease-out) .12s}
+  .js .hero h1 .l2 > span{transition-delay:.24s}
+  .js .hero h1.in .line > span{transform:none}
+  .hero h1.in .team::after,html:not(.js) .hero h1 .team::after{transform:scaleX(1)}
+  .hero .sub{color:#D9EBDD;font-size:1rem;margin:16px auto 0;max-width:500px;text-wrap:pretty}
+  .hero .sub b{color:#fff;font-weight:800}
+  .hero .cta-block{margin-top:20px}
+  .hero-media{margin:30px auto 0;max-width:480px;position:relative;overflow:hidden;border-radius:24px 24px 0 0;box-shadow:0 -10px 60px -10px rgba(242,201,76,.35)}
+  .hero-media img,.hero-media video{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,63,39,.35),transparent 22%);pointer-events:none}
+  /* Profundidade: a ilustração rola um pouco mais devagar que a página (só onde o navegador faz isso fora da thread principal) */
+  @supports (animation-timeline: view()){
+    .hero-media img{animation:depth linear both;animation-timeline:view();animation-range:cover 50% cover 100%}
+    @keyframes depth{from{transform:scale(1.08) translateY(0)}to{transform:scale(1.08) translateY(7%)}}
+  }
+  .paused *,.paused::before,.paused::after{animation-play-state:paused!important}
+
+  /* ---------- Carrossel ---------- */
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .carousel::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 76%;max-width:310px;scroll-snap-align:center;transition:transform .4s var(--ease),opacity .4s var(--ease)}
+  .slide.dim{transform:scale(.92) rotate(var(--r,-2deg));opacity:.55}
+  .slide:nth-child(even){--r:2deg}
+  .slide .shot{background:#fff;border:1px solid var(--line);border-radius:18px;aspect-ratio:2/3;overflow:hidden;box-shadow:0 18px 40px -24px rgba(14,52,31,.55)}
+  .slide .shot img{width:100%;height:100%;object-fit:contain}
+  .slide .shot.cover img{object-fit:cover}
+  .slide figcaption{font-size:.93rem;color:var(--muted);margin-top:12px;text-align:center;line-height:1.45}
+  .slide figcaption b{display:block;color:var(--night);font-family:var(--font-title);font-weight:600;font-size:1.02rem}
+  .lv{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;color:#fff;padding:3px 9px;border-radius:999px;margin-bottom:4px;text-transform:uppercase}
+  .lv.f{background:var(--green)} .lv.m{background:var(--gold-2)} .lv.d{background:var(--red)} .lv.e{background:var(--star-blue)}
+  .dots{display:flex;justify-content:center;gap:2px;margin-top:4px}
+  .dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:#D5C9AC;transition:width .3s var(--ease),background-color .3s}
+  .dots button.on::before{width:22px;background:var(--gold-2)}
+  .swipe-hint{text-align:center;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:2px}
+
+  /* ---------- Quiz: baralho de cards reais ---------- */
+  .quiz-wrap{max-width:360px;margin:0 auto}
+  .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.86rem;color:#D3E6D8;margin-bottom:12px}
+  .quiz-meta .pts{color:var(--gold);font-variant-numeric:tabular-nums}
+  .quiz-meta .pts.bump{animation:bump .35s var(--ease)}
+  @keyframes bump{40%{transform:scale(1.18)}}
+  .deck{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+  .qcard{grid-area:1/1;width:100%;min-width:0;position:relative;display:flex;flex-direction:column;aspect-ratio:848/1264;background:var(--paper) center/100% 100% no-repeat;border-radius:20px;color:var(--text);transition:transform .32s var(--ease-out),opacity .26s var(--ease-out);box-shadow:0 22px 50px -20px rgba(0,0,0,.65);transform-origin:50% 100%}
+  .qcard.lv-facil{background-image:url(imagens-do-site/card-facil.webp);--c:var(--green);--tint:#E5EFE6;--bx:25%;--by:2.4%;--bw:50%;--bh:7.2%;--top:13%}
+  .qcard.lv-medio{background-image:url(imagens-do-site/card-medio.webp);--c:var(--gold-2);--tint:#F6ECD2;--bx:24%;--by:2.8%;--bw:52%;--bh:6.4%;--top:13%}
+  .qcard.lv-dificil{background-image:url(imagens-do-site/card-dificil.webp);--c:var(--red);--tint:#F6E0DF;--bx:11%;--by:6.6%;--bw:78%;--bh:6.4%;--top:16.5%}
+  .qcard[data-pos="1"]{transform:translateY(14px) scale(.95) rotate(2.5deg);z-index:2}
+  .qcard[data-pos="2"]{transform:translateY(26px) scale(.9) rotate(-3deg);z-index:1}
+  .qcard[data-pos="0"]{z-index:3}
+  .qcard[data-pos="1"] .qbody,.qcard[data-pos="2"] .qbody{visibility:hidden}
+  .qcard.gone{transform:translateX(-115%) rotate(-10deg);opacity:0;z-index:4;pointer-events:none}
+  .qband{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:.74rem;letter-spacing:.07em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .qbody{position:relative;flex:1;margin:calc(var(--top) * 1.49) 9.5% 0;padding-bottom:14%;display:flex;flex-direction:column}
+  .qnum{align-self:flex-end;font-weight:900;font-size:.78rem;letter-spacing:.05em;color:var(--c)}
+  .qcard h3{font-family:var(--font-serif);font-style:normal;font-weight:600;font-size:clamp(1.02rem,4.9vw,1.2rem);line-height:1.25;margin:2px 0 10px;color:var(--text)}
+  .qopts{display:grid;gap:7px}
+  .qopts button{display:flex;align-items:center;gap:10px;min-height:46px;width:100%;text-align:left;padding:6px 10px 6px 6px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.75);font:700 .97rem/1.2 var(--font-body);color:var(--text);cursor:pointer;transition:transform .14s var(--ease-out),background-color .2s,border-color .2s}
+  .qopts button i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .qopts button:active{transform:scale(.97)}
+  .qopts button i{position:relative}
+  .spark{position:absolute;left:50%;top:50%;width:11px;height:11px;background:var(--gold-2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
+  .spark:nth-child(odd){background:var(--green);width:8px;height:8px}
+  @media (hover:hover) and (pointer:fine){.qopts button:not([disabled]):hover{border-color:var(--c)}}
+  .qopts button[disabled]{cursor:default}
+  .qopts button.right{background:#DDF0E3;border-color:var(--green)}
+  .qopts button.right i{background:var(--green)}
+  .qopts button.wrong{background:#F8DEDF;border-color:var(--red)}
+  .qopts button.wrong i{background:var(--red)}
+  .qopts button.fade{opacity:.5}
+  .qans{margin-top:auto;position:relative;top:10px;background:var(--tint);border-radius:12px;padding:9px 12px;font-size:.88rem;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+  .qans strong{color:var(--c)}
+  .qans i{display:block;font-family:var(--font-serif);color:var(--muted)}
+  .qcard.answered .qans{opacity:1;transform:none}
+  .quiz-next{margin-top:30px}
+  .quiz-next[hidden]{display:none}
+  .quiz-tip{text-align:center;color:#D3E6D8;font-size:.88rem;font-weight:700;margin-top:30px}
+  .quiz-result{text-align:center;background:var(--paper);color:var(--text);border-radius:var(--radius);padding:26px 20px;box-shadow:0 22px 50px -20px rgba(0,0,0,.65)}
+  .quiz-result[hidden]{display:none}
+  .quiz-result.on{animation:rise .45s var(--ease-out)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.97)}}
+  .score{font-family:var(--font-title);font-size:3rem;line-height:1;color:var(--night)}
+  .score small{display:block;font-family:var(--font-body);font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);margin-top:6px}
+  .quiz-result p{margin-top:14px}
+  .quiz-result .fixed{font-weight:800;color:var(--night)}
+  .quiz-redo{background:none;border:0;color:var(--muted);text-decoration:underline;margin-top:8px;font:700 .92rem var(--font-body);cursor:pointer;min-height:44px;padding:0 12px}
+
+  /* ---------- Cards / linhas ---------- */
+  .cards{display:grid;gap:12px}
+  @media(min-width:640px){.cards.cols-2{grid-template-columns:1fr 1fr}}
+  /* Dores: linhas grandes que acendem conforme a leitura passa por elas */
+  .pains{list-style:none;max-width:540px;margin:26px auto 0}
+  .pains li{display:grid;grid-template-columns:44px 1fr;gap:4px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+  .pains li:last-child{border-bottom:1px solid var(--line)}
+  .pains .no{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:1rem;color:var(--red)}
+  .pains p{font-family:var(--font-title);font-weight:600;font-size:clamp(1.14rem,5vw,1.35rem);line-height:1.25;color:var(--night);letter-spacing:-.005em}
+  @supports (animation-timeline: view()){
+    .js .pains li[data-reveal]{opacity:1;transform:none;transition:none;animation:lit linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+    @keyframes lit{from{opacity:.18}to{opacity:1}}
+  }
+  .closing{text-align:center;margin:30px auto 0;max-width:520px;font-size:1.08rem;text-wrap:pretty}
+  .closing b{color:var(--night);background:linear-gradient(transparent 60%,rgba(242,201,76,.6) 60%,rgba(242,201,76,.6) 92%,transparent 92%) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s var(--ease-out) .35s}
+  .closing.in b,html:not(.js) .closing b{background-size:100% 100%}
+  /* Benefícios: mosaico de cards com pesos diferentes, como cartas na mesa */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto}
+  .bx{grid-column:span 2;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow:hidden}
+  .bx.half{grid-column:span 1;padding:16px 14px}
+  .bx p{color:var(--muted);font-size:.95rem;margin-top:5px}
+  .bx.half h3{font-size:1.04rem}
+  .bx.half p{font-size:.88rem;line-height:1.45}
+  .bx .ic{width:42px;height:42px;padding:9px;border-radius:13px;background:var(--gold-soft);fill:none;stroke:#8A6410;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;display:block}
+  .bx-vs{background:var(--night);border-color:transparent;color:#D3E6D8;text-align:center;padding:22px 18px}
+  .bx-vs::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+  .bx-vs p{color:#D3E6D8;max-width:360px;margin:10px auto 0}
+  .teams{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.2rem}
+  .teams span{padding:7px 14px;border-radius:12px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .teams .k{background:var(--green);transform:rotate(-3deg)}
+  .teams .a{background:var(--red);transform:rotate(3deg)}
+  .teams i{font-style:normal;color:var(--gold);font-size:1.5rem}
+  .bx-red{background:var(--red);border-color:transparent}
+  .bx-red h3{color:#fff}
+  .bx-red p{color:#FBE3E3}
+  .bx-red .ic{background:rgba(255,255,255,.14);stroke:#fff}
+  .bx-gold{background:#F7E9C2;border-color:#EBD597;display:flex;gap:16px;align-items:center}
+  .bx-gold p{color:#5E5236}
+  .big{flex:0 0 auto;font-family:var(--font-title);font-weight:700;font-size:3.4rem;line-height:.9;color:var(--red-deep);letter-spacing:-.03em;text-align:center}
+  .big small{display:block;font-size:.3em;letter-spacing:.12em;text-transform:uppercase;color:#8A6410;margin-top:4px}
+
+  /* ---------- Entregáveis ---------- */
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .level{border-radius:var(--radius-sm);padding:14px 12px;color:#fff;text-align:center}
+  .level b{display:block;font-family:var(--font-title);font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+  .level span{display:block;font-size:.78rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;margin-top:6px}
+  .level small{display:block;font-size:.82rem;font-weight:700;opacity:.92}
+  .level.f{background:var(--green)} .level.m{background:var(--gold-2)} .level.d{background:var(--red)} .level.e{background:var(--star-blue)}
+  /* Cada nível parece um monte de cartas: camadas sólidas atrás, sem imagem extra */
+  .level{box-shadow:3px 4px 0 -1px var(--pile1,#1F5E3B),6px 8px 0 -2px var(--pile2,#174A2E);border-radius:16px}
+  .level.f{--pile1:#246640;--pile2:#1B4F31} .level.m{--pile1:#A87C22;--pile2:#8A6519} .level.d{--pile1:#951C26;--pile2:#76151E} .level.e{--pile1:#172A5A;--pile2:#111F44}
+  .levels{gap:14px 16px;padding-right:6px}
+  .specs{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px}
+  .row{padding:14px 0;font-size:.97rem;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .row b{display:block;font-family:var(--font-title);font-weight:600;font-size:1.05rem;color:var(--night)}
+  .row span{color:var(--muted)}
+  .mock{margin:26px auto 0;max-width:440px;border-radius:var(--radius);overflow:hidden}
+  .mock img{border-radius:var(--radius);box-shadow:0 22px 50px -28px rgba(14,52,31,.6)}
+
+  /* ---------- Passos ---------- */
+  .how{display:grid;gap:22px;align-items:center}
+  @media(min-width:640px){.how{grid-template-columns:240px 1fr}}
+  .how-img{max-width:240px;margin:0 auto}
+  .how-img img{border-radius:var(--radius);aspect-ratio:3/4;object-fit:cover;object-position:30% 60%;box-shadow:0 22px 50px -24px rgba(14,52,31,.6)}
+  /* Passos como linha do tempo: a linha vermelha avança junto com a leitura */
+  .steps{display:grid;gap:0;position:relative}
+  .steps::before,.steps::after{content:"";position:absolute;left:17px;top:20px;bottom:30px;width:2px;border-radius:2px;background:var(--line)}
+  .steps::after{background:var(--red);transform-origin:50% 0}
+  @supports (animation-timeline: view()){
+    .steps::after{animation:fill linear both;animation-timeline:view();animation-range:entry 60% cover 62%}
+    @keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+  .step{display:flex;gap:16px;align-items:flex-start;padding:12px 0;position:relative;z-index:1}
+  .step h3{margin-top:5px}
+  .step .n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--night);color:var(--gold);font-family:var(--font-title);font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px var(--cream-2)}
+  .step p{color:var(--muted);font-size:.95rem;margin-top:2px}
+  .warn{margin-top:14px;text-align:center;font-size:.88rem;color:var(--muted)}
+
+  /* ---------- Bônus ---------- */
+  /* Abertura dos bônus: o presente abre no topo da folha e se funde no vermelho da seção */
+  #bonus{padding-top:0;overflow:hidden}
+  .js .bonus-open[data-reveal="clip"]{transform:none}
+  .bonus-open{max-width:720px;margin:0 auto -34px;position:relative;z-index:1}
+  .bonus-open img{width:100%;aspect-ratio:1376/768;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  /* Parte A: os 4 bônus em cards grandes */
+  .gifts{display:grid;gap:18px;margin-top:6px}
+  @media(min-width:680px){.gifts{grid-template-columns:1fr 1fr}}
+  .gift{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:0 26px 48px -26px rgba(0,0,0,.7);border:2px solid rgba(242,201,76,.55)}
+  .gpic{position:relative;background:var(--cream-2)}
+  .gpic img{width:100%;aspect-ratio:900/672;object-fit:cover}
+  .gtag{position:absolute;top:12px;left:12px;z-index:1;background:var(--gold);color:var(--red-deep);font-size:.74rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px 6px 22px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.45)}
+  .gtag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--red-deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  /* Faixa de preço: valor riscado à esquerda, GRÁTIS HOJE em destaque à direita */
+  .gprice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 10px 18px;background:var(--green);color:#fff;border-top:3px solid var(--gold)}
+  .gprice .was{font-size:.92rem;font-weight:700;color:#CDE6D5;white-space:nowrap}
+  .gprice s{text-decoration-thickness:2px;text-decoration-color:var(--team-adults)}
+  .gprice strong{font-family:var(--font-title);font-weight:700;font-size:1.32rem;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--green);background:var(--gold);padding:8px 14px;border-radius:12px;box-shadow:0 4px 0 #A87C22;transform:rotate(-2deg);white-space:nowrap}
+  /* Soma dos bônus, fechando a seção antes da oferta */
+  .gtotal{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin:28px auto 0;max-width:420px;padding:22px 18px 26px;border-radius:var(--radius);background:rgba(0,0,0,.18);border:2px dashed rgba(242,201,76,.6)}
+  .gtotal .lbl{font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#FBE3E3}
+  .gtotal .sum{font-family:var(--font-title);font-weight:700;font-size:clamp(2.2rem,10vw,2.8rem);line-height:1;color:#fff}
+  .gtotal .sum s{text-decoration-thickness:4px;text-decoration-color:var(--gold)}
+  .gtotal strong{margin-top:10px;font-family:var(--font-title);font-weight:700;font-size:clamp(1.7rem,8vw,2.2rem);line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--green);background:var(--gold);padding:12px 22px;border-radius:16px;box-shadow:0 5px 0 #A87C22,0 18px 30px -14px rgba(0,0,0,.6);transform:rotate(-2deg)}
+  .gift .txt{padding:16px 18px 20px}
+  .gift h3{font-size:1.22rem}
+  .gift .quote{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--red);margin-bottom:4px}
+  .gift .txt > p:not(.quote){color:var(--muted);font-size:.95rem;margin-top:6px}
+  .gseal{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:900;color:#8A6410;background:var(--gold-soft);border:1px solid rgba(201,149,43,.45);border-radius:999px;padding:5px 11px}
+  .only{display:table;margin:0 auto 12px;background:var(--red);color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+
+  /* ---------- Resumo ---------- */
+  .summary{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px;margin:0 auto}
+  .summary span{background:rgba(255,255,255,.08);border:1px solid rgba(242,201,76,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700}
+  .summary span.b{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:900;padding-left:24px;position:relative}
+  .summary span.b::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--red-deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  /* Blocos dentro do card Premium: os 4 bônus em destaque e o kit de auditório */
+  .plan .plus{border-radius:14px;padding:12px 14px 4px;margin:-6px 0 14px;background:#F6F1E4}
+  .plan .plus > b{display:block;font-family:var(--font-title);font-size:1.02rem;color:var(--night);margin-bottom:8px}
+  .plan .plus.gold{background:linear-gradient(135deg,#FCEFC4,#F5DE96);border:1px solid #E5C468}
+  .plan .plus.gold > b{color:var(--red-deep)}
+  .plan .plus ul{margin-bottom:10px}
+  .plan .stars li::before{content:"★";background:var(--red);color:var(--gold);font-size:.7rem}
+
+  /* ---------- Planos ---------- */
+  .plans{display:grid;gap:26px;margin-top:34px}
+  @media(min-width:680px){.plans{grid-template-columns:1fr 1fr;align-items:start}}
+  .plan{background:var(--paper);color:var(--text);border-radius:var(--radius);padding:26px 20px 22px;position:relative;box-shadow:0 26px 50px -28px rgba(0,0,0,.7)}
+  /* Premium: moldura de folha dourada, com um único brilho quando o card chega (sem pulsar o tempo todo) */
+  .plan.featured{border:3px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,#F8DE8A,#C9952B 38%,#FCEBB0 52%,#C9952B 70%,#F2C94C) border-box;box-shadow:0 30px 60px -28px rgba(0,0,0,.75),0 0 0 6px rgba(242,201,76,.12)}
+  /* O brilho corre por dentro do card (posição do fundo), sem nada sair da largura da tela */
+  .plan.featured::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,240,190,.6) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:100% 0;opacity:0}
+  .plan.featured.in::before{animation:foil 1.4s var(--ease-out) .5s both}
+  @keyframes foil{0%{background-position:100% 0;opacity:1}99%{opacity:1}100%{background-position:0 0;opacity:0}}
+  .plan .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--night);font-size:.76rem;font-weight:900;letter-spacing:.07em;padding:6px 14px;border-radius:999px;white-space:nowrap;text-transform:uppercase}
+  .js .plan .badge{animation:pop .5s var(--ease) both;animation-play-state:paused}
+  .js .plan.in .badge{animation-play-state:running;animation-delay:.35s}
+  @keyframes pop{0%{transform:translateX(-50%) scale(.7);opacity:0}70%{transform:translateX(-50%) scale(1.06);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+  .plan .pimg{max-width:210px;margin:4px auto 12px}
+  .plan .pimg img{border-radius:14px}
+  .plan .pname{font-family:var(--font-title);font-size:1.35rem;color:var(--night);text-align:center}
+  .plan .price{font-family:var(--font-title);font-size:2.9rem;line-height:1.05;margin-top:2px;text-align:center;color:var(--night)}
+  .plan .price small{font-size:1.2rem;vertical-align:.9em;margin-right:4px}
+  .plan .billing{color:var(--muted);font-size:.88rem;margin-bottom:14px;text-align:center;font-weight:700}
+  .plan ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+  .plan li{padding-left:28px;position:relative;font-size:.97rem}
+  .plan li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#DDF0E3;color:var(--green);font-weight:900;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+  .plan li.no{color:#8A8C99}
+  .plan li.no::before{content:"✕";background:#EEE9DD;color:#8A8C99}
+  .plan .delta{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:.92rem;margin-bottom:14px;text-align:center}
+  .btn .two{display:flex;flex-direction:column;line-height:1.15}
+  .btn .two small{font-size:.8rem;font-weight:800;text-transform:none;letter-spacing:0;opacity:.92;margin-top:3px}
+  .btn{text-wrap:balance}
+  .plans-note{text-align:center;color:#D3E6D8;font-size:.88rem;margin-top:18px}
+
+  /* ---------- Garantia ---------- */
+  .guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:2px solid #CFE3D6;border-radius:var(--radius);padding:22px}
+  .seal7{flex:0 0 64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-title);line-height:1;box-shadow:0 0 0 4px #DDF0E3}
+  .seal7 b{font-size:1.6rem}
+  .seal7 small{font-size:.62rem;font-family:var(--font-body);font-weight:900;letter-spacing:.06em}
+  .guarantee p{color:var(--muted);margin-top:6px}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:10px}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 16px;transition:border-color .2s}
+  .faq details[open]{border-color:var(--gold-2)}
+  .faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:800;color:var(--night);position:relative;min-height:56px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:0;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--gold-soft);color:#8A6410;font-size:1.2rem;line-height:26px;text-align:center;transition:transform .25s var(--ease-out)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);padding:0 0 16px}
+  .faq details[open] p{animation:fadeUp .3s var(--ease-out)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+  .faq summary:active{opacity:.7}
+  /* A resposta abre deslizando, onde o navegador sabe animar até "auto" */
+  @supports selector(::details-content){
+    :root{interpolate-size:allow-keywords}
+    .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--ease-out),content-visibility .3s allow-discrete}
+    .faq details[open]::details-content{block-size:auto}
+  }
+  /* Selo da garantia: entra como um carimbo */
+  .js .guarantee .seal7{transform:rotate(-16deg) scale(1.35);opacity:0;transition:transform .5s cubic-bezier(.34,1.5,.64,1) .3s,opacity .2s ease-out .3s}
+  .js .guarantee.in .seal7{transform:none;opacity:1}
+
+  /* ---------- CTA final ---------- */
+  .final{text-align:center;overflow:hidden}
+  .final h2 em{font-style:normal;color:var(--gold)}
+
+  /* ---------- Rodapé ---------- */
+  footer{background:#0C2B19;color:#A9C4B1;padding:30px 0 120px;text-align:center;font-size:.82rem}
+  footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+  footer a{color:#fff;text-decoration:none;display:inline-block;padding:6px 0}
+  footer p{margin-top:8px}
+  footer .brand{font-family:var(--font-title);color:#fff;font-size:1rem}
+
+  /* ---------- CTA fixo no celular ---------- */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,52,31,.96);border-top:1px solid rgba(242,201,76,.35);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .35s var(--ease-out)}
+  .sticky-cta.show{transform:none}
+  .sticky-cta p{flex:1;color:#fff;font-size:.84rem;font-weight:700;line-height:1.25}
+  .sticky-cta p b{color:var(--gold);display:block;font-size:.95rem}
+  .sticky-cta .btn{width:auto;flex:0 0 auto;min-height:48px;padding:10px 18px;font-size:.9rem;box-shadow:0 3px 0 #6E141C}
+  @media(min-width:900px){.sticky-cta{display:none}}
+
+  /* ---------- Desktop: mesma página, centralizada ---------- */
+  @media(max-width:370px){.btn{font-size:.94rem;padding-inline:14px;letter-spacing:0}.btn .arrow{display:none}}
+  @media(min-width:900px){section{padding:80px 0}.hero{padding-top:50px}}
+
+  /* ---------- Movimento reduzido ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .js [data-reveal]{opacity:1;transform:none}
+    .slide.dim{transform:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 / BARRA — contagem real até 25/12 (sem prazo de oferta). O JS atualiza o número. -->
+<div class="topbar" id="topbar">⭐ Faltam <b id="dias">alguns</b> dias para o Natal — imprima hoje e jogue na ceia</div>
+
+<main>
+<!-- 02 / HERO -->
+<section class="hero grain" id="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="lights" aria-hidden="true" data-reveal="fade" style="--t:0ms"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="star" data-reveal="fade" style="--t:0ms" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F2C94C" d="M50 0l7 38 43 12-43 12-7 38-7-38L0 50l43-12z"/><path fill="#FFF4C9" d="M50 22l4 24 24 4-24 4-4 24-4-24-24-4 24-4z"/></svg>
+    <span class="tag" data-reveal="fade" style="--t:60ms">Jogo bíblico para a ceia em família</span>
+    <h1 data-reveal="fade" style="--t:0ms"><span class="line l1"><span><b class="team">As crianças</b></span></span><span class="line l2"><span><small>ou</small> <b class="team">os adultos?</b></span></span></h1>
+    <p class="sub" data-reveal style="--t:380ms"><b>100 perguntas sobre o nascimento de Jesus</b> em cards para imprimir em A4, com resposta e versículo em cada um. Divida a mesa em dois times e descubra na ceia.</p>
+    <div class="cta-block" data-reveal style="--t:460ms">
+      <a class="btn btn-shine" href="#planos">Quero jogar na minha ceia <span class="arrow">→</span></a>
+      <div class="seals"><span>PDF no e-mail</span><span>Imprime em A4 hoje</span><span>Garantia de 7 dias</span></div>
+    </div>
+    <div class="hero-media" data-reveal="clip" style="--t:520ms">
+      <!-- VÍDEO (opcional): troque a <img> por
+           <video src="imagens-do-site/hero.mp4" poster="imagens-do-site/hero.webp" autoplay muted loop playsinline width="900" height="1125"></video> -->
+      <img src="imagens-do-site/hero.webp" alt="Família reunida na ceia de Natal: o avô lê as perguntas, as crianças levantam a placa verde e os adultos a vermelha" width="900" height="1125" fetchpriority="high">
+    </div>
+  </div>
+</section>
+<div class="candy" aria-hidden="true"></div>
+
+<!-- 03 / DEMONSTRAÇÃO -->
+<section id="demonstracao">
+  <div class="wrap">
+    <span class="pill" data-reveal="fade">Páginas reais do PDF</span>
+    <h2 data-reveal>Veja os cards <em>por dentro</em></h2>
+    <p class="lead" data-reveal style="--d:1">Cards reais do PDF, em tamanho de leitura. Deslize para ver →</p>
+    <div class="carousel" data-carousel data-reveal style="--d:2">
+      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-facil.webp" alt="Card Fácil Nº 01: Em que cidade Jesus nasceu? Com alternativas e a resposta Belém, Lucas 2:4-7" width="600" height="894" loading="lazy"></div><figcaption><span class="lv f">Fácil · 1 ponto</span><b>36 cards para os pequenos</b>Pergunta, três alternativas e a resposta embaixo.</figcaption></figure>
+      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-medio.webp" alt="Card Médio Nº 01 sobre o recenseamento de César Augusto, com resposta e versículo" width="600" height="894" loading="lazy"></div><figcaption><span class="lv m">Médio · 2 pontos</span><b>36 cards que fazem os tios pensar</b>E as crianças também podem tirar desse monte.</figcaption></figure>
+      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-dificil.webp" alt="Card Difícil Nº 01: Quem era o governador da Síria no tempo do recenseamento?" width="600" height="894" loading="lazy"></div><figcaption><span class="lv d">Difícil · 3 pontos</span><b>28 cards para os adultos suarem</b>Cada um com o versículo para conferir na hora.</figcaption></figure>
+      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-estrela.webp" alt="Carta Estrela de Belém: a próxima pergunta da sua equipe vale pontos em dobro" width="600" height="894" loading="lazy"></div><figcaption><span class="lv e">Cartas Estrela</span><b>8 cartas que viram o jogo</b>Pontos em dobro, ajuda da vovó, escudo do pastor.</figcaption></figure>
+      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-folha.webp" alt="Folha A4 com 9 cards do nível Fácil e linhas de corte" width="900" height="1273" loading="lazy"></div><figcaption><b>9 cards por folha A4</b>Imprima, recorte nas linhas e o baralho está pronto.</figcaption></figure>
+      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-regras.webp" alt="Página de regras: como jogar, preparação, a rodada, crianças contra adultos e como imprimir" width="1000" height="1414" loading="lazy"></div><figcaption><b>Regras em 1 página</b>O apresentador lê, a equipe responde, passa ou repassa.</figcaption></figure>
+      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-verso.webp" alt="Página de versos coloridos para imprimir atrás dos cards" width="900" height="1272" loading="lazy"></div><figcaption><b>Versos coloridos</b>Imprima atrás de cada página e os cards ficam com cara de baralho.</figcaption></figure>
+    </div>
+    <div class="dots" data-dots></div>
+  </div>
+</section>
+
+<!-- INTERATIVO / QUIZ RELÂMPAGO — 3 cards reais do jogo -->
+<section class="dark sheet grain" id="quiz">
+  <div class="wrap">
+    <span class="pill" data-reveal="fade">Desafio relâmpago</span>
+    <h2 data-reveal>Você venceria <em>as crianças?</em></h2>
+    <p class="lead" data-reveal style="--d:1">3 cards de verdade do jogo, um de cada nível. Toque na resposta.</p>
+    <div class="quiz-wrap" data-quiz data-reveal style="--d:2">
+      <div class="quiz-meta" data-meta><span data-count-label>Card 1 de 3</span><span class="pts" data-pts aria-live="polite">0 pontos</span></div>
+      <div class="deck" data-deck>
+        <article class="qcard lv-facil" data-pos="0" data-right="b" data-pts-value="1">
+          <div class="qband">FÁCIL · 1 PONTO</div>
+          <div class="qbody">
+            <div class="qnum">Nº 06</div>
+            <h3>Qual anjo visitou Maria para contar que ela seria a mãe de Jesus?</h3>
+            <div class="qopts"><button type="button" data-k="a"><i>A</i>Miguel</button><button type="button" data-k="b"><i>B</i>Gabriel</button><button type="button" data-k="c"><i>C</i>Rafael</button></div>
+            <div class="qans" aria-live="polite"><strong>Resposta:</strong> B) Gabriel<i>Lucas 1:26-27</i></div>
+          </div>
+        </article>
+        <article class="qcard lv-medio" data-pos="1" data-right="c" data-pts-value="2">
+          <div class="qband">MÉDIO · 2 PONTOS</div>
+          <div class="qbody">
+            <div class="qnum">Nº 21</div>
+            <h3>Onde os magos encontraram o menino com Maria?</h3>
+            <div class="qopts"><button type="button" data-k="a"><i>A</i>Num barco</button><button type="button" data-k="b"><i>B</i>No templo</button><button type="button" data-k="c"><i>C</i>Numa casa</button></div>
+            <div class="qans" aria-live="polite"><strong>Resposta:</strong> C) Numa casa<i>Mateus 2:11</i></div>
+          </div>
+        </article>
+        <article class="qcard lv-dificil" data-pos="2" data-right="c" data-pts-value="3">
+          <div class="qband"><span style="flex:1;text-align:left;padding-left:8%">DIFÍCIL</span><span style="padding-right:8%">3 PONTOS</span></div>
+          <div class="qbody">
+            <div class="qnum">Nº 03</div>
+            <h3>Quantos magos a Bíblia diz que visitaram Jesus?</h3>
+            <div class="qopts"><button type="button" data-k="a"><i>A</i>Três</button><button type="button" data-k="b"><i>B</i>Doze</button><button type="button" data-k="c"><i>C</i>A Bíblia não diz o número</button></div>
+            <div class="qans" aria-live="polite"><strong>Resposta:</strong> C) A Bíblia não diz o número<i>Mateus 2:1-11</i></div>
+          </div>
+        </article>
+      </div>
+      <p class="quiz-tip" data-tip>Toque em A, B ou C no card</p>
+      <div class="quiz-next" data-next hidden><button type="button" class="btn">Próximo card <span class="arrow">→</span></button></div>
+      <div class="quiz-result" data-result hidden aria-live="polite">
+        <div class="score"><span data-score>0 de 3</span><small data-score-pts>0 pontos</small></div>
+        <p data-say></p>
+        <p class="fixed">Quase todo mundo erra a dos magos. Imagine na sua mesa.</p>
+        <div class="cta-block" style="margin-top:18px"><a class="btn" href="#planos">Quero as 100 perguntas <span class="arrow">→</span></a></div>
+        <button type="button" class="quiz-redo" data-redo>Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 / DORES -->
+<section class="sheet" id="dores">
+  <div class="wrap">
+    <h2 data-reveal>A ceia da sua família <em>é assim?</em></h2>
+    <ol class="pains">
+      <li data-reveal><span class="no">01</span><p>As crianças somem no celular enquanto os adultos conversam.</p></li>
+      <li data-reveal><span class="no">02</span><p>Entre o jantar e a meia-noite sobra um tempo que ninguém sabe como preencher.</p></li>
+      <li data-reveal><span class="no">03</span><p>O Natal vira só presente e comida, e o aniversariante fica de fora da conversa.</p></li>
+      <li data-reveal><span class="no">04</span><p>Você queria falar de Jesus com os pequenos sem parecer aula.</p></li>
+    </ol>
+    <p class="closing" data-reveal>Não falta vontade de reunir a família. <b>Falta uma brincadeira pronta que junte avó, tio e criança na mesma mesa.</b></p>
+  </div>
+</section>
+
+<!-- 05 / SOLUÇÃO E BENEFÍCIOS -->
+<section class="tint sheet" id="beneficios">
+  <div class="wrap">
+    <h2 data-reveal>Um jogo que põe <em>Jesus no centro</em> da ceia</h2>
+    <p class="lead" data-reveal style="--d:1">O apresentador lê o card, a equipe responde, passa ou repassa. Quem erra paga prenda. Simples assim.</p>
+    <div class="bento">
+      <article class="bx bx-vs" data-reveal="deal" style="--t:40ms;--rot:-2deg"><h3 class="teams"><span class="k">Crianças</span><i>×</i><span class="a">Adultos</span></h3><p>As crianças tiram Fácil e Médio, os adultos Médio e Difícil. Todo mundo tem chance.</p></article>
+      <article class="bx half" data-reveal="deal" style="--t:140ms;--rot:2deg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.5"/></svg><h3>Ninguém precisa saber tudo</h3><p>A resposta está no card. Qualquer pessoa pode ser o apresentador.</p></article>
+      <article class="bx half bx-red" data-reveal="deal" style="--t:210ms;--rot:-2.5deg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><h3>Pronto hoje</h3><p>PDF no e-mail, impressora comum, papel A4.</p></article>
+      <article class="bx" data-reveal="deal" style="--t:80ms;--rot:1.5deg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><h3>Aprende brincando</h3><p>Cada card traz o versículo. A discussão “mas não foram três magos?” vira leitura em família.</p></article>
+      <article class="bx bx-gold" data-reveal="deal" style="--t:140ms;--rot:-1.5deg"><div class="big" aria-hidden="true">40<small>min</small></div><div><h3>Rende a noite</h3><p>Uma partida de 20 a 30 perguntas dura uns 40 minutos. Com 100 perguntas, dá para jogar de novo no Ano-Novo.</p></div></article>
+    </div>
+    <div class="cta-block" data-reveal><a class="btn" href="#planos">Quero jogar no Natal <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- 06 / ENTREGÁVEIS -->
+<section class="sheet" id="entregaveis">
+  <div class="wrap">
+    <h2 data-reveal>O que vem <em>no jogo</em></h2>
+    <p class="lead" data-reveal style="--d:1">100 perguntas com resposta e versículo, em três níveis, mais as Cartas Estrela.</p>
+    <div class="levels">
+      <div class="level f" data-reveal="deal" style="--t:0ms;--rot:-5deg"><b data-count="36">36</b><span>Fácil</span><small>vale 1 ponto</small></div>
+      <div class="level m" data-reveal="deal" style="--t:90ms;--rot:4deg"><b data-count="36">36</b><span>Médio</span><small>vale 2 pontos</small></div>
+      <div class="level d" data-reveal="deal" style="--t:160ms;--rot:-3deg"><b data-count="28">28</b><span>Difícil</span><small>vale 3 pontos</small></div>
+      <div class="level e" data-reveal="deal" style="--t:220ms;--rot:5deg"><b data-count="8">8</b><span>Cartas Estrela</span><small>efeito na hora</small></div>
+    </div>
+    <div class="specs" data-reveal>
+      <div class="row"><b>8 Cartas Estrela</b><span>efeitos que mudam a partida na hora.</span></div>
+      <div class="row"><b>Regras em 1 página</b><span>preparação, rodada, pontuação e desempate.</span></div>
+      <div class="row"><b>Versos coloridos</b><span>para imprimir atrás das páginas (opcional).</span></div>
+      <div class="row"><b>Formato</b><span>PDF de 18 páginas A4 para imprimir em casa, 9 cards por folha, linhas de corte marcadas.</span></div>
+    </div>
+    <figure class="mock" data-reveal="clip">
+      <img src="imagens-do-site/mockup-basico.webp" alt="Ilustração do jogo impresso: capa e cards separados por nível" width="900" height="1117" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- 07 / COMO FUNCIONA -->
+<section class="tint sheet" id="como-funciona">
+  <div class="wrap">
+    <h2 data-reveal>Da compra à ceia <em>no mesmo dia</em></h2>
+    <div class="how" style="margin-top:24px">
+      <div class="how-img" data-reveal="clip"><img src="imagens-do-site/mockup-email.webp" alt="Celular com o PDF do jogo aberto no e-mail, ao lado de uma impressora imprimindo os cards" width="700" height="1254" loading="lazy"></div>
+      <div class="steps">
+        <div class="step" data-reveal style="--t:60ms"><span class="n">1</span><div><h3>Escolha seu kit</h3><p>Pagamento seguro por Pix ou cartão.</p></div></div>
+        <div class="step" data-reveal style="--t:130ms"><span class="n">2</span><div><h3>Receba no e-mail</h3><p>O PDF chega no e-mail da compra logo após a aprovação do pagamento.</p></div></div>
+        <div class="step" data-reveal style="--t:190ms"><span class="n">3</span><div><h3>Abra, imprima e recorte</h3><p>Abra o PDF no celular ou no computador e imprima em folha A4, em tamanho real (100%). Depois é só recortar nas linhas marcadas.</p></div></div>
+        <div class="step" data-reveal style="--t:240ms"><span class="n">4</span><div><h3>Chame a família</h3><p>Dois times, um apresentador, e que comece o Passa ou Repassa.</p></div></div>
+      </div>
+    </div>
+    <p class="warn" data-reveal>Use um e-mail que você acessa e, se não achar, olhe em Spam e Promoções.</p>
+  </div>
+</section>
+
+<!-- 08 / BÔNUS (Kit Premium) -->
+<section class="redband sheet grain" id="bonus">
+  <figure class="bonus-open" data-reveal="clip"><img src="imagens-do-site/bonus-abertura.webp" alt="" width="1376" height="768" loading="lazy"></figure>
+  <div class="wrap">
+    <span class="only" data-reveal="fade">Só no Kit Premium</span>
+    <h2 data-reveal>No Kit Premium, a ceia vira <em>um programa de auditório</em></h2>
+    <p class="lead" data-reveal style="--d:1">São 4 bônus para a noite render até a meia-noite, e o kit de auditório para a disputa ficar séria.</p>
+
+    <!-- Parte A: os 4 bônus, em destaque -->
+    <div class="gifts">
+      <article class="gift" data-reveal="deal" style="--rot:-2deg">
+        <div class="gpic"><span class="gtag">Bônus 1</span><img src="imagens-do-site/bonus-biblia-inteira.webp" alt="Vitrine ilustrativa do bônus Rodada Bíblia Inteira: capa do PDF e cards de perguntas" width="900" height="672" loading="lazy"></div>
+        <div class="gprice"><span class="was">de <s>R$ 49,90</s></span><strong>Grátis hoje</strong></div>
+        <div class="txt"><p class="quote">“Acabaram as perguntas?”</p><h3>Rodada Bíblia Inteira: 50 cards</h3><p>Perguntas do Gênesis ao Apocalipse, com resposta e versículo, nos mesmos níveis do jogo. Misture no monte ou jogue de novo no Ano-Novo.</p><span class="gseal">20 Fáceis · 18 Médias · 12 Difíceis</span></div>
+      </article>
+      <article class="gift" data-reveal="deal" style="--rot:2deg">
+        <div class="gpic"><span class="gtag">Bônus 2</span><img src="imagens-do-site/bonus-quem-sou-eu.webp" alt="Vitrine ilustrativa do bônus Quem Sou Eu?: capa do PDF e cartas de personagens" width="900" height="672" loading="lazy"></div>
+        <div class="gprice"><span class="was">de <s>R$ 37,90</s></span><strong>Grátis hoje</strong></div>
+        <div class="txt"><p class="quote">“E os pequenos que ainda não leem?”</p><h3>Quem Sou Eu? 27 personagens bíblicos</h3><p>Três pistas por carta, da mais difícil para a mais fácil. Acertou na 1ª, 3 pontos; na 2ª, 2; na 3ª, 1. Basta ouvir.</p><span class="gseal">27 personagens</span></div>
+      </article>
+      <article class="gift" data-reveal="deal" style="--rot:-2.5deg">
+        <div class="gpic"><span class="gtag">Bônus 3</span><img src="imagens-do-site/bonus-mito-ou-verdade.webp" alt="Vitrine ilustrativa do bônus Mito ou Verdade do Natal: capa do PDF e cards" width="900" height="672" loading="lazy"></div>
+        <div class="gprice"><span class="was">de <s>R$ 19,90</s></span><strong>Grátis hoje</strong></div>
+        <div class="txt"><p class="quote">“Quem aqui se acha especialista?”</p><h3>Mito ou Verdade do Natal: 27 cards</h3><p>“Tinha um boi e um burrinho na manjedoura?” “Os magos se chamavam Gaspar, Melchior e Baltasar?” Rodada relâmpago, com a explicação e onde conferir.</p><span class="gseal">27 cards</span></div>
+      </article>
+      <article class="gift" data-reveal="deal" style="--rot:1.5deg">
+        <div class="gpic"><span class="gtag">Bônus 4</span><img src="imagens-do-site/bonus-roteiro-ceia.webp" alt="Vitrine ilustrativa do bônus Roteiro da Ceia em Família: capa do PDF e cartões da história do Natal" width="900" height="672" loading="lazy"></div>
+        <div class="gprice"><span class="was">de <s>R$ 29,90</s></span><strong>Grátis hoje</strong></div>
+        <div class="txt"><p class="quote">“Como falar de Jesus sem parecer aula?”</p><h3>Roteiro da Ceia em Família</h3><p>A noite em 5 momentos, a história do Natal em 6 cartões para as crianças lerem, uma oração curta e uma rodada de gratidão.</p><span class="gseal">pronto para seguir</span></div>
+      </article>
+    </div>
+    <div class="gtotal" data-reveal="scale">
+      <span class="lbl">Valor total dos 4 bônus</span>
+      <span class="sum"><s>R$ 137,60</s></span>
+      <strong>Grátis hoje</strong>
+    </div>
+
+  </div>
+</section>
+
+<!-- 09 / PROVA SOCIAL — omitida até haver depoimentos reais autorizados -->
+
+<!-- 10 / PLANOS (com resumo da compra) -->
+<section class="dark sheet grain" id="planos">
+  <div class="wrap">
+    <span class="pill" data-reveal="fade">Pagamento único&nbsp;· sem mensalidade</span>
+    <h2 data-reveal>Escolha <em>o seu kit</em></h2>
+    <p class="lead" data-reveal style="--d:1">Tudo o que vem no Kit Premium:</p>
+    <div class="summary" data-reveal style="--d:2"><span>100 perguntas</span><span>8 Cartas Estrela</span><span>Regras</span><span>Versos</span><span>27 prendas</span><span>Placar</span><span>Placas PASSA e REPASSA</span><span>Certificado dos campeões</span><span class="b">+50 cards Bíblia Inteira</span><span class="b">Quem Sou Eu?</span><span class="b">Mito ou Verdade</span><span class="b">Roteiro da Ceia</span></div>
+    <div class="plans">
+      <div class="plan featured" data-reveal style="--t:80ms">
+        <span class="badge">Recomendado</span>
+        <div class="pimg"><img src="imagens-do-site/mockup-premium-completo.webp" alt="Ilustração do Kit Premium completo: o jogo, os 4 bônus, prendas, placar, placas PASSA e REPASSA e certificado" width="928" height="1152" loading="lazy"><small style="display:block;text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">Imagem ilustrativa · você recebe em PDF</small></div>
+        <div class="pname">Kit Premium</div>
+        <div class="price"><small>R$</small>19,90</div>
+        <div class="billing">pagamento único</div>
+        <ul>
+          <li>Tudo do Básico: 100 perguntas, 8 Cartas Estrela, regras e versos</li>
+        </ul>
+        <div class="plus"><b>+ kit de auditório</b>
+          <ul>
+            <li>27 prendas para quem errar</li>
+            <li>Placar da Família</li>
+            <li>Placas PASSA e REPASSA</li>
+            <li>Certificado dos Campeões</li>
+          </ul>
+        </div>
+        <div class="plus gold"><b>+ 4 bônus</b>
+          <ul class="stars">
+            <li>Bônus 1 · Rodada Bíblia Inteira: 50 cards</li>
+            <li>Bônus 2 · Quem Sou Eu? 27 personagens</li>
+            <li>Bônus 3 · Mito ou Verdade do Natal: 27 cards</li>
+            <li>Bônus 4 · Roteiro da Ceia em Família</li>
+          </ul>
+        </div>
+        <div class="delta">Por mais <b>R$ 9,90</b> você leva as prendas, o placar, as placas, o certificado e os 4 bônus (+104 cards e o roteiro da ceia).</div>
+        <a class="btn btn-shine" href="https://pay.cakto.com.br/xxi6gj3_1408001"><span class="two">Quero o Kit Premium<small>R$ 19,90 · pagamento único</small></span></a>
+      </div>
+      <div class="plan" data-reveal style="--t:160ms">
+        <div class="pimg" style="max-width:150px"><img src="imagens-do-site/capa-basico.webp" alt="Capa do PDF Básico do Passa ou Repassa do Natal Bíblico" width="600" height="894" loading="lazy"></div>
+        <div class="pname">Básico</div>
+        <div class="price"><small>R$</small>10</div>
+        <div class="billing">pagamento único</div>
+        <ul>
+          <li>100 perguntas com resposta e versículo</li>
+          <li>8 Cartas Estrela</li>
+          <li>Regras e versos para imprimir</li>
+          <li class="no">Prendas</li>
+          <li class="no">Placar</li>
+          <li class="no">Placas PASSA e REPASSA</li>
+          <li class="no">Certificado</li>
+          <li class="no">4 bônus (Bíblia Inteira, Quem Sou Eu?, Mito ou Verdade, Roteiro da Ceia)</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://pay.cakto.com.br/q9ehrco_1408000"><span class="two">Quero só o Básico<small>R$ 10 · pagamento único</small></span></a>
+      </div>
+    </div>
+    <div class="seals" style="margin-top:20px"><span>Compra segura</span><span>PDF no e-mail</span><span>Garantia de 7 dias</span></div>
+  </div>
+</section>
+
+<!-- 11 / GARANTIA -->
+<section class="sheet" id="garantia">
+  <div class="wrap">
+    <div class="guarantee" data-reveal="scale">
+      <div class="seal7"><b>7</b><small>DIAS</small></div>
+      <div><h3>7 dias de garantia</h3><p>Se o jogo não animar a sua família, peça o dinheiro de volta em até 7 dias após a compra. Sem perguntas e sem burocracia: basta responder o e-mail da compra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 / FAQ -->
+<section class="tint sheet" id="faq">
+  <div class="wrap">
+    <h2 data-reveal>Perguntas <em>frequentes</em></h2>
+    <div class="faq" style="margin-top:22px;--d:1" data-reveal>
+      <details open><summary>É físico ou digital?</summary><p>Digital. Você recebe os PDFs no e-mail e imprime em casa. Nada é enviado pelos Correios.</p></details>
+      <details><summary>Chega a tempo do Natal?</summary><p>Sim. O PDF chega logo após a aprovação do pagamento, e dá para imprimir no mesmo dia.</p></details>
+      <details><summary>Para qual idade é?</summary><p>Foi pensado para crianças de 8 a 12 anos jogarem com a família toda. Os menores participam no time das crianças com os cards Fácil.</p></details>
+      <details><summary>Preciso imprimir colorido?</summary><p>Fica mais bonito colorido, mas em preto e branco as perguntas e respostas ficam perfeitamente legíveis.</p></details>
+      <details><summary>Precisa conhecer bem a Bíblia?</summary><p>Não. Cada card traz a resposta e o versículo, então o apresentador confere na hora.</p></details>
+      <details><summary>Serve para católicos e evangélicos?</summary><p>Sim. As 100 perguntas do jogo vêm dos Evangelhos de Mateus e Lucas. As referências seguem a numeração da maioria das Bíblias; o PDF avisa as duas diferenças das edições católicas.</p></details>
+      <details><summary>Posso usar na igreja ou na escola dominical?</summary><p>Sim, para jogar com o grupo. A revenda do material é proibida.</p></details>
+      <details><summary>Qual a diferença entre os kits?</summary><p>O Básico tem o jogo completo de perguntas. O Premium soma mais 104 cards (Bíblia Inteira, Quem Sou Eu? e Mito ou Verdade), o Roteiro da Ceia, prendas, placar, placas e certificado.</p></details>
+      <details><summary>Tem garantia?</summary><p>Sim, 7 dias. Basta responder o e-mail da compra.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="dark final sheet grain" id="cta-final">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 data-reveal>Neste Natal, a conversa da ceia é <em>sobre Jesus.</em></h2>
+    <p class="lead" data-reveal style="--d:1">E sobre quem vai levar o certificado de campeão.</p>
+    <div class="cta-block" data-reveal style="--d:2">
+      <a class="btn" href="#planos">Quero meu Passa ou Repassa <span class="arrow">→</span></a>
+      <div class="seals"><span>PDF no e-mail</span><span>Imprime hoje</span><span>Garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 13 / RODAPÉ -->
+<div class="candy" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p class="brand">Passa ou Repassa do Natal Bíblico</p>
+    <p>Produto digital para uso pessoal e familiar.</p>
+    <nav style="margin-top:12px"><a href="#PENDENTE-suporte">Suporte</a><a href="#PENDENTE-termos">Termos de uso</a><a href="#PENDENTE-privacidade">Privacidade</a></nav>
+    <p>Responsável: [PENDENTE: nome / CNPJ]</p>
+    <p>Este site não é afiliado ao Facebook, Instagram ou Meta.</p>
+    <p>Material protegido pela Lei 9.610/98. Proibida a revenda e a distribuição. © <span id="ano">2026</span></p>
+  </div>
+</footer>
+
+<!-- CTA fixo no celular -->
+<div class="sticky-cta" id="stickyCta"><p><b>100 perguntas</b>a partir de R$ 10</p><a class="btn" href="#planos">Ver os kits</a></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  // Barra: dias reais até 25/12 (some depois do Natal)
+  (function () {
+    var bar = document.getElementById('topbar'), now = new Date();
+    var xmas = new Date(now.getFullYear(), 11, 25), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((xmas - today) / 864e5);
+    document.getElementById('ano').textContent = now.getFullYear();
+    if (d > 1) document.getElementById('dias').textContent = d;
+    else if (d === 1) bar.innerHTML = '⭐ <b>A ceia é amanhã!</b> Imprima hoje e jogue com a família';
+    else if (d === 0) bar.innerHTML = '⭐ <b>Feliz Natal!</b> Ainda dá tempo: o PDF chega no e-mail';
+    else bar.remove();
+  })();
+
+  // Céu estrelado (decoração, posições fixas por semente)
+  document.querySelectorAll('.sky').forEach(function (sky, k) {
+    var s = 7 + k * 13;
+    function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    for (var i = 0; i < 26; i++) {
+      var el = document.createElement('i');
+      el.style.left = (r() * 100) + '%'; el.style.top = (r() * 70) + '%';
+      el.style.animationDelay = (r() * 4).toFixed(2) + 's';
+      sky.appendChild(el);
+    }
+  });
+
+  // Entradas: a Hero no carregamento; o resto uma vez ao entrar na tela
+  var items = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  function show(el) { el.classList.add('in'); }
+  if (reduce || !hasIO) { items.forEach(show); }
+  else {
+    var hero = document.getElementById('hero');
+    requestAnimationFrame(function () {
+      items.forEach(function (el) { if (hero.contains(el) && el.getBoundingClientRect().top < innerHeight) show(el); });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) show(el); }); }, 1500);
+  }
+
+  // Contadores (números reais do produto)
+  function count(el) {
+    var target = +el.dataset.count;
+    if (reduce || !target) return;
+    var start = null, dur = 900;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  if (hasIO) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { count(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
+  }
+
+  // Carrossel: indicadores e destaque do slide central
+  document.querySelectorAll('[data-carousel]').forEach(function (car) {
+    var dots = car.parentElement.querySelector('[data-dots]');
+    var slides = [].slice.call(car.children);
+    slides.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ver amostra ' + (i + 1));
+      b.addEventListener('click', function () { car.scrollTo({ left: s.offsetLeft - (car.clientWidth - s.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); });
+      dots.appendChild(b);
+    });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var center = car.scrollLeft + car.clientWidth / 2, best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      var scrolls = car.scrollWidth > car.clientWidth + 4;
+      slides.forEach(function (s, i) { s.classList.toggle('dim', scrolls && i !== best); });
+      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === best); });
+    }
+    car.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  // ===== Quiz relâmpago: 3 cards reais =====
+  document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
+    var cards = [].slice.call(quiz.querySelectorAll('.qcard'));
+    var nextWrap = quiz.querySelector('[data-next]'), nextBtn = nextWrap.querySelector('button');
+    var tip = quiz.querySelector('[data-tip]'), deck = quiz.querySelector('[data-deck]');
+    var result = quiz.querySelector('[data-result]'), meta = quiz.querySelector('[data-meta]');
+    var ptsEl = quiz.querySelector('[data-pts]'), label = quiz.querySelector('[data-count-label]');
+    var cur = 0, hits = 0, pts = 0;
+    function plural(n) { return n + (n === 1 ? ' ponto' : ' pontos'); }
+    // Resposta certa: estrelinhas saem do botão tocado. Errada: o card balança de leve.
+    function feedback(card, btn, ok) {
+      if (!ok) {
+        card.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 360, easing: 'ease-out' });
+        return;
+      }
+      var box = btn.querySelector('i');
+      for (var k = 0; k < 8; k++) {
+        var sp = document.createElement('span');
+        sp.className = 'spark'; sp.setAttribute('aria-hidden', 'true');
+        box.appendChild(sp);
+        var ang = (k / 8) * Math.PI * 2 + 0.3, dist = 26 + (k % 3) * 9;
+        var a = sp.animate([
+          { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + (Math.cos(ang) * dist).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(ang) * dist).toFixed(1) + 'px)) scale(1)', opacity: 0 }
+        ], { duration: 620 + (k % 3) * 80, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+        a.onfinish = (function (el) { return function () { el.remove(); }; })(sp);
+      }
+    }
+    function layout() {
+      cards.forEach(function (c, i) {
+        var pos = i - cur;
+        c.classList.toggle('gone', pos < 0);
+        if (pos >= 0) c.dataset.pos = pos; else c.removeAttribute('data-pos');
+        c.inert = pos !== 0;
+        c.setAttribute('aria-hidden', pos !== 0);
+      });
+      label.textContent = 'Card ' + Math.min(cur + 1, cards.length) + ' de ' + cards.length;
+    }
+    cards.forEach(function (c) {
+      var btns = [].slice.call(c.querySelectorAll('.qopts button'));
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (c.classList.contains('answered')) return;
+          var ok = b.dataset.k === c.dataset.right;
+          btns.forEach(function (x) {
+            x.disabled = true;
+            if (x.dataset.k === c.dataset.right) x.classList.add('right');
+            else if (x === b) x.classList.add('wrong');
+            else x.classList.add('fade');
+          });
+          c.classList.add('answered');
+          if (!reduce) feedback(c, b, ok);
+          if (ok) {
+            hits++; pts += +c.dataset.ptsValue;
+            ptsEl.textContent = plural(pts);
+            if (!reduce) { ptsEl.classList.remove('bump'); void ptsEl.offsetWidth; ptsEl.classList.add('bump'); }
+          }
+          tip.hidden = true;
+          nextBtn.innerHTML = cur + 1 < cards.length ? 'Próximo card <span class="arrow">→</span>' : 'Ver meu resultado <span class="arrow">→</span>';
+          nextWrap.hidden = false;
+        });
+      });
+    });
+    nextBtn.addEventListener('click', function () {
+      cur++;
+      nextWrap.hidden = true;
+      if (cur < cards.length) { layout(); tip.hidden = false; cards[cur].querySelector('button').focus({ preventScroll: true }); return; }
+      layout();
+      setTimeout(function () {
+        deck.hidden = true; meta.hidden = true; tip.hidden = true;
+        quiz.querySelector('[data-score]').textContent = hits + ' de ' + cards.length;
+        quiz.querySelector('[data-score-pts]').textContent = plural(pts);
+        quiz.querySelector('[data-say]').textContent =
+          hits <= 1 ? 'Cuidado: as crianças podem ganhar de você na ceia. E é exatamente isso que deixa o jogo divertido.'
+          : hits === 2 ? 'Mandou bem, mas o médio e o difícil ainda guardam 62 cards como estes.'
+          : 'Você é o adversário perfeito. Agora tente com mais 97 perguntas e a família inteira torcendo.';
+        result.hidden = false; result.classList.add('on');
+      }, reduce ? 0 : 260);
+    });
+    quiz.querySelector('[data-redo]').addEventListener('click', function () {
+      cur = 0; hits = 0; pts = 0;
+      ptsEl.textContent = plural(0);
+      cards.forEach(function (c) {
+        c.classList.remove('answered');
+        c.querySelectorAll('button').forEach(function (b) { b.disabled = false; b.classList.remove('right', 'wrong', 'fade'); });
+      });
+      result.hidden = true; result.classList.remove('on');
+      deck.hidden = false; meta.hidden = false; tip.hidden = false;
+      layout();
+    });
+    layout();
+  });
+
+  // Animações contínuas (estrelas, luzinhas, brilho) param quando a seção sai da tela: poupa bateria no celular
+  if (hasIO) {
+    var pauseIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
+    });
+    document.querySelectorAll('#hero, #cta-final, #planos').forEach(function (el) { pauseIO.observe(el); });
+  }
+
+  // CTA fixo: aparece depois da Hero; some sobre o quiz e os planos
+  var bar = document.getElementById('stickyCta'), heroEl = document.getElementById('hero'), planos = document.getElementById('planos');
+  if (bar && hasIO) {
+    var heroVisible = true, blocking = new Set();
+    function render() { bar.classList.toggle('show', !heroVisible && blocking.size === 0); }
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; render(); }).observe(heroEl);
+    var blockIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.intersectionRatio >= 0.1 ? blocking.add(e.target) : blocking.delete(e.target); });
+      render();
+    }, { threshold: [0, 0.1] });
+    [planos, document.querySelector('[data-quiz]')].forEach(function (el) { if (el) blockIO.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

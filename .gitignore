@@ -1,0 +1,7 @@
+# Este repositório publica SÓ o site (index.html + imagens-do-site).
+# Tudo o resto fica fora do Git, principalmente os PDFs pagos.
+# Para incluir um arquivo novo no site, libere-o aqui com "!".
+/*
+!/.gitignore
+!/index.html
+!/imagens-do-site/
