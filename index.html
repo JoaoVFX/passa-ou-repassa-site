@@ -34,7 +34,7 @@
     --font-serif:'Lora',Georgia,serif;
     --base:17px;
     --ease:cubic-bezier(.22,1,.36,1); --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
-    --dur:.6s; --stagger:80ms; --shift:18px;
+    --dur:.6s; --shift:18px;
     --team-kids:#4CC07A; --team-adults:#E2434F;
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -73,7 +73,9 @@
 
   /* ---------- Motion: entradas (uma vez, só transform/opacity) ---------- */
   /* Cada tipo de elemento tem a sua entrada: título sai do foco, card é "dado" na mesa, imagem é revelada. */
-  .js [data-reveal]{opacity:0;transform:translateY(var(--shift));transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),filter var(--dur) var(--ease),clip-path .9s var(--ease);transition-delay:var(--t,calc(var(--d,0) * var(--stagger)))}
+  .js [data-reveal]{opacity:0;transform:translateY(var(--shift));transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),filter var(--dur) var(--ease),clip-path .9s var(--ease);transition-delay:var(--t,calc(var(--d,0) * 90ms - var(--d,0) * (var(--d,0) - 1) * 15ms))}
+  /* Passos que encurtam (0, 90, 150 ms) e distâncias que diminuem: o título viaja mais, o texto de apoio menos */
+  .js .lead[data-reveal]{--shift:11px}
   .js [data-reveal="scale"]{transform:scale(.95)}
   .js [data-reveal="fade"]{transform:none}
   .js h2[data-reveal],.js [data-reveal="title"]{transform:translateY(.32em);filter:blur(5px)}
@@ -136,17 +138,25 @@
   .hero .tag{display:inline-block;font-family:var(--font-body);font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
   /* Manchete como cartaz de disputa: CRIANÇAS / vs. / ADULTOS num bloco só, os dois times com o mesmo peso; o "vs." só liga */
   .hero h1{color:#fff;font-size:min(14vw,4.4rem);font-size:min(15.6cqi,4.4rem);line-height:.92;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-  .hero h1 .line{display:block;overflow:hidden;padding:.05em .08em .1em}
+  .hero h1 .line{display:block;padding:.05em .08em .1em}
   .hero h1 .line > span{display:inline-block}
   .hero h1 .lvs{font-size:.3em;line-height:1.2;padding:.2em 0 .25em}
   .hero h1 .line > .vs{display:inline-flex;align-items:center;gap:.6em;letter-spacing:.14em;color:var(--gold);text-shadow:none}
   .hero h1 .kern{margin-right:-.07em}
   .hero h1 .vs::before,.hero h1 .vs::after{content:"";width:2.6em;height:2px;border-radius:2px;background:currentColor;opacity:.5}
   .hero h1 .vs::before{margin-right:.14em}
-  .js .hero h1 .line > span{transform:translateY(112%);transition:transform .85s var(--ease-out) .12s}
-  .js .hero h1 .lvs > span{transition-delay:.2s}
-  .js .hero h1 .l2 > span{transition-delay:.26s}
-  .js .hero h1.in .line > span{transform:none}
+  /* Entrada como confronto: os times entram cada um do seu lado e o "vs." acende quando eles se encontram.
+     O h1 em si não anima (uma entrada só por bloco); quem se move são as palavras. */
+  .js .hero h1[data-reveal="duel"]{opacity:1;transform:none;transition:none}
+  .js .hero h1 .l1 > span,.js .hero h1 .l2 > span{opacity:0;transition:opacity .45s var(--ease-out),transform .62s var(--ease-out)}
+  .js .hero h1 .l1 > span{transform:translateX(-.42em);transition-delay:.06s}
+  .js .hero h1 .l2 > span{transform:translateX(.42em);transition-delay:.12s}
+  .js .hero h1 .lvs > span{opacity:0;transform:scale(.4);transition:opacity .2s var(--ease-out) .36s,transform .42s cubic-bezier(.34,1.56,.64,1) .36s}
+  .js .hero h1 .vs::before,.js .hero h1 .vs::after{transform:scaleX(0);transition:transform .4s var(--ease-out) .44s}
+  .hero h1 .vs::before{transform-origin:100% 50%}
+  .hero h1 .vs::after{transform-origin:0 50%}
+  .js .hero h1.in .line > span,.js .hero h1.in .vs::before,.js .hero h1.in .vs::after{opacity:1;transform:none}
+  .js .hero h1.in .vs::before,.js .hero h1.in .vs::after{opacity:.5}
   /* Pergunta: menor e mais leve que a manchete, em itálico, para não competir */
   .hero .q{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(1.12rem,4.8vw,1.35rem);line-height:1.3;color:#F3EBD3;margin:14px auto 0;max-width:22em;text-wrap:balance}
   .hero .sub{color:#D9EBDD;font-size:clamp(1.05rem,4.5vw,1.14rem);line-height:1.55;margin:14px auto 0;max-width:30em;text-wrap:pretty}
@@ -195,6 +205,10 @@
   .qcard h3{font-family:var(--font-serif);font-style:normal;font-weight:600;font-size:clamp(1.02rem,4.9vw,1.2rem);line-height:1.25;margin:2px 0 10px;color:var(--text)}
   .qopts{display:grid;gap:7px}
   .qopts button{display:flex;align-items:center;gap:10px;min-height:46px;width:100%;text-align:left;padding:6px 10px 6px 6px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.75);font:700 .97rem/1.2 var(--font-body);color:var(--text);cursor:pointer;transition:transform .14s var(--ease-out),background-color .2s,border-color .2s}
+  @keyframes nudge{0%,100%{transform:none}35%{transform:translateX(6px);border-color:var(--c)}}
+  .quiz-wrap.hint .qcard[data-pos="0"]:not(.answered) .qopts button{animation:nudge .7s var(--ease-in-out) both}
+  .quiz-wrap.hint .qcard[data-pos="0"]:not(.answered) .qopts button:nth-child(2){animation-delay:.07s}
+  .quiz-wrap.hint .qcard[data-pos="0"]:not(.answered) .qopts button:nth-child(3){animation-delay:.12s}
   .qopts button i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
   .qopts button:active{transform:scale(.97)}
   .qopts button i{position:relative}
@@ -328,6 +342,17 @@
   .gtotal .sum{font-family:var(--font-title);font-weight:700;font-size:clamp(2.2rem,10vw,2.8rem);line-height:1;color:#fff}
   .gtotal .sum s{text-decoration-thickness:4px;text-decoration-color:var(--gold)}
   .gtotal strong{margin-top:10px;font-family:var(--font-title);font-weight:700;font-size:clamp(1.7rem,8vw,2.2rem);line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--green);background:var(--gold);padding:12px 22px;border-radius:16px;box-shadow:0 5px 0 #A87C22,0 18px 30px -14px rgba(0,0,0,.6);transform:rotate(-2deg)}
+  /* Causa e efeito no preço: o valor é riscado e logo depois o "Grátis hoje" desce como carimbo (uma vez, quando o card chega) */
+  .gprice s,.gtotal .sum s{position:relative;text-decoration:none}
+  .gprice s::after,.gtotal .sum s::after{content:"";position:absolute;left:-.08em;right:-.08em;top:52%;height:2px;margin-top:-1px;border-radius:2px;background:var(--team-adults);transform-origin:0 50%;transform:rotate(var(--sk,-6deg))}
+  .gtotal .sum s{--sk:-3deg}
+  .gtotal .sum s::after{height:4px;margin-top:-2px;background:var(--gold)}
+  .js .gprice s::after,.js .gtotal .sum s::after{transform:rotate(var(--sk,-6deg)) scaleX(0);transition:transform .32s var(--ease-out) .38s}
+  .js .gprice strong,.js .gtotal strong{opacity:0;transform:rotate(-8deg) scale(1.35);transition:opacity .18s var(--ease-out) .6s,transform .38s cubic-bezier(.34,1.4,.64,1) .6s}
+  .js .gtotal .sum s::after{transition-delay:.42s}
+  .js .gtotal strong{transition-delay:.68s,.68s}
+  .js .in .gprice s::after,.js .gtotal.in .sum s::after{transform:rotate(var(--sk,-6deg)) scaleX(1)}
+  .js .in .gprice strong,.js .gtotal.in strong{opacity:1;transform:rotate(-2deg)}
   .gift .txt{padding:16px 18px 20px}
   .gift h3{font-size:1.22rem}
   .gift .quote{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--red);margin-bottom:4px}
@@ -336,10 +361,6 @@
   .only{display:table;margin:0 auto 12px;background:var(--red);color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 
   /* ---------- Resumo ---------- */
-  .summary{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px;margin:0 auto}
-  .summary span{background:rgba(255,255,255,.08);border:1px solid rgba(242,201,76,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700}
-  .summary span.b{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:900;padding-left:24px;position:relative}
-  .summary span.b::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--red-deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
   /* Card Premium: três grupos com a mesma estrutura (rótulo + conteúdo), separados por linhas finas.
      Só o grupo dos bônus ganha cor, para ser o destaque; o resto fica neutro. */
   .plan .pimg.sq{max-width:240px}
@@ -466,14 +487,14 @@
     <div class="lights" aria-hidden="true" data-reveal="fade" style="--t:0ms"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <svg class="star" data-reveal="fade" style="--t:0ms" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F2C94C" d="M50 0l7 38 43 12-43 12-7 38-7-38L0 50l43-12z"/><path fill="#FFF4C9" d="M50 22l4 24 24 4-24 4-4 24-4-24-24-4 24-4z"/></svg>
     <span class="tag" data-reveal="fade" style="--t:60ms">Jogo bíblico para a ceia em família</span>
-    <h1 data-reveal="fade" style="--t:0ms" aria-label="Crianças vs. adultos"><span class="line l1"><span>Crianças</span></span> <span class="line lvs"><span class="vs">vs.</span></span> <span class="line l2"><span>Adu<span class="kern">l</span>tos</span></span></h1>
-    <p class="q" data-reveal style="--t:320ms">Quem sabe mais sobre o nascimento de Jesus?</p>
-    <p class="sub" data-reveal style="--t:400ms"><b>100 perguntas</b> com respostas e versículos. Divida a família em dois times, imprima em A4 e descubra quem conhece mais essa história!</p>
-    <div class="cta-block" data-reveal style="--t:470ms">
+    <h1 data-reveal="duel" aria-label="Crianças vs. adultos"><span class="line l1"><span>Crianças</span></span> <span class="line lvs"><span class="vs">vs.</span></span> <span class="line l2"><span>Adu<span class="kern">l</span>tos</span></span></h1>
+    <p class="q" data-reveal style="--t:430ms;--shift:12px">Quem sabe mais sobre o nascimento de Jesus?</p>
+    <p class="sub" data-reveal style="--t:490ms;--shift:9px"><b>100 perguntas</b> com respostas e versículos. Divida a família em dois times, imprima em A4 e descubra quem conhece mais essa história!</p>
+    <div class="cta-block" data-reveal style="--t:540ms;--shift:6px">
       <a class="btn btn-shine" href="#planos">Quero jogar na minha ceia <span class="arrow">→</span></a>
       <div class="seals"><span>PDF no e-mail</span><span>Imprima em A4</span><span>Garantia de 7 dias</span></div>
     </div>
-    <div class="hero-media" data-reveal="clip" style="--t:540ms">
+    <div class="hero-media" data-reveal="clip" style="--t:600ms">
       <!-- VÍDEO (opcional): troque a <img> por
            <video src="imagens-do-site/hero.mp4" poster="imagens-do-site/hero.webp" autoplay muted loop playsinline width="900" height="1125"></video> -->
       <img src="imagens-do-site/hero.webp" alt="Família reunida na ceia de Natal: o avô lê as perguntas, as crianças levantam a placa verde e os adultos a vermelha" width="900" height="1125" fetchpriority="high">
@@ -644,13 +665,11 @@
 
 <!-- 09 / PROVA SOCIAL — omitida até haver depoimentos reais autorizados -->
 
-<!-- 10 / PLANOS (com resumo da compra) -->
+<!-- 10 / PLANOS -->
 <section class="dark sheet grain" id="planos">
   <div class="wrap">
     <span class="pill" data-reveal="fade">Pagamento único&nbsp;· sem mensalidade</span>
     <h2 data-reveal>Escolha <em>o seu kit</em></h2>
-    <p class="lead" data-reveal style="--d:1">Tudo o que vem no Kit Premium:</p>
-    <div class="summary" data-reveal style="--d:2"><span>100 perguntas</span><span>8 Cartas Estrela</span><span>Regras</span><span>Versos</span><span>27 prendas</span><span>Placar</span><span>Placas PASSA e REPASSA</span><span>Certificado dos campeões</span><span class="b">+50 cards Bíblia Inteira</span><span class="b">Quem Sou Eu?</span><span class="b">Mito ou Verdade</span><span class="b">Roteiro da Ceia</span></div>
     <div class="plans">
       <div class="plan featured" data-reveal style="--t:80ms">
         <span class="badge">Recomendado</span>
@@ -922,6 +941,24 @@
       layout();
     });
     layout();
+
+    // Convite ao toque: se a pessoa chega ao quiz e não toca em nada, as alternativas acenam de leve
+    // (espera 2,5 s, repete a cada 6 s, para de vez no primeiro toque ou tecla)
+    if (!reduce && hasIO) {
+      var touched = false, hintTimer = null;
+      var stopHint = function () { touched = true; clearTimeout(hintTimer); quiz.classList.remove("hint"); };
+      quiz.addEventListener("pointerdown", stopHint, { passive: true });
+      quiz.addEventListener("keydown", stopHint);
+      var hint = function () {
+        if (touched) return;
+        quiz.classList.remove("hint"); void quiz.offsetWidth; quiz.classList.add("hint");
+        hintTimer = setTimeout(hint, 6000);
+      };
+      new IntersectionObserver(function (e) {
+        clearTimeout(hintTimer);
+        if (e[0].isIntersecting && !touched) hintTimer = setTimeout(hint, 2500);
+      }, { threshold: 0.5 }).observe(quiz);
+    }
   });
 
   // Animações contínuas (estrelas, luzinhas, brilho) param quando a seção sai da tela: poupa bateria no celular
