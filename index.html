@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Passa ou Repassa do Natal Bíblico — 100 perguntas para jogar na ceia</title>
-<meta name="description" content="Quem sabe mais sobre o Natal de verdade: as crianças ou os adultos? 100 perguntas sobre o nascimento de Jesus em cards para imprimir em A4, com resposta e versículo.">
+<meta name="description" content="Crianças vs. adultos: quem sabe mais sobre o nascimento de Jesus? 100 perguntas em cards para imprimir em A4, com resposta e versículo.">
 <meta property="og:title" content="Passa ou Repassa do Natal Bíblico">
-<meta property="og:description" content="Quem sabe mais sobre o Natal de verdade: as crianças ou os adultos? 100 perguntas com resposta e versículo para jogar na ceia.">
+<meta property="og:description" content="Crianças vs. adultos: quem sabe mais sobre o nascimento de Jesus? 100 perguntas com resposta e versículo para jogar na ceia.">
 <meta property="og:image" content="https://passa-ou-repassa-site.vercel.app/imagens-do-site/og.jpg">
 <meta property="og:url" content="https://passa-ou-repassa-site.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -121,30 +121,48 @@
   /* ---------- Hero ---------- */
   .hero{background:radial-gradient(120% 70% at 50% 0%,var(--night-2) 0%,var(--night) 62%);color:#fff;text-align:center;padding:30px 0 0;overflow:hidden}
   .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(70% 42% at 50% 34%,transparent 55%,#000 85%);mask-image:radial-gradient(70% 42% at 50% 34%,transparent 55%,#000 85%)}
-  .sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 4s ease-in-out infinite}
-  .sky i:nth-child(3n){background:var(--gold);width:4px;height:4px}
-  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
-  .hero .wrap{position:relative}
+  .sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.3;animation:twinkle 5s ease-in-out infinite}
+  .sky i:nth-child(3n){background:var(--gold)}
+  @keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.5}}
+  .hero .wrap{position:relative;container-type:inline-size}
   [hidden]{display:none!important}
-  .star{display:block;width:46px;height:46px;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(242,201,76,.75));animation:glowstar 4s ease-in-out infinite}
-  @keyframes glowstar{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.07);opacity:1}}
-  .hero .tag{display:inline-block;font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--gold);font-size:1.02rem;margin-bottom:10px}
-  /* Título como placar: cada time com a sua cor, como as placas do jogo */
-  .hero h1{color:#fff;font-size:clamp(2.3rem,10.3vw,3.5rem);line-height:1.02;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-  .hero h1 .line{display:block;overflow:hidden;padding:0 .08em .16em;margin-bottom:-.1em}
+  /* Enfeites discretos: emolduram a manchete sem disputar com ela (lâmpadas menores, sem brilho, piscando pouco) */
+  .hero .lights{margin-bottom:8px}
+  .hero .lights::before{border-top-color:rgba(255,255,255,.14)}
+  .hero .lights i{width:7px;height:9px;box-shadow:none;animation-name:bulb-soft}
+  @keyframes bulb-soft{0%,100%{opacity:.7}50%{opacity:.45}}
+  .star{display:block;width:30px;height:30px;margin:0 auto 10px;filter:drop-shadow(0 0 8px rgba(242,201,76,.45));animation:glowstar 5s ease-in-out infinite}
+  @keyframes glowstar{0%,100%{opacity:.8}50%{opacity:1}}
+  .hero .tag{display:inline-block;font-family:var(--font-body);font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  /* Manchete como cartaz de disputa: CRIANÇAS / vs. / ADULTOS num bloco só, os dois times com o mesmo peso; o "vs." só liga */
+  .hero h1{color:#fff;font-size:min(14vw,4.4rem);font-size:min(15.6cqi,4.4rem);line-height:.92;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+  .hero h1 .line{display:block;overflow:hidden;padding:.05em .08em .1em}
   .hero h1 .line > span{display:inline-block}
-  .hero h1 .team{position:relative;isolation:isolate;font-weight:inherit}
-  .hero h1 .l2 .team{color:var(--gold)}
-  .hero h1 small{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:.62em;color:#E9F3EC;letter-spacing:0;margin-right:.12em}
-  .hero h1 .team::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.03em;height:.17em;border-radius:99px;background:var(--team-kids);opacity:.9;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease-out) .74s}
-  .hero h1 .l2 .team::after{background:var(--team-adults);transition-delay:.86s}
+  .hero h1 .lvs{font-size:.3em;line-height:1.2;padding:.2em 0 .25em}
+  .hero h1 .line > .vs{display:inline-flex;align-items:center;gap:.6em;letter-spacing:.14em;color:var(--gold);text-shadow:none}
+  .hero h1 .kern{margin-right:-.07em}
+  .hero h1 .vs::before,.hero h1 .vs::after{content:"";width:2.6em;height:2px;border-radius:2px;background:currentColor;opacity:.5}
+  .hero h1 .vs::before{margin-right:.14em}
   .js .hero h1 .line > span{transform:translateY(112%);transition:transform .85s var(--ease-out) .12s}
-  .js .hero h1 .l2 > span{transition-delay:.24s}
+  .js .hero h1 .lvs > span{transition-delay:.2s}
+  .js .hero h1 .l2 > span{transition-delay:.26s}
   .js .hero h1.in .line > span{transform:none}
-  .hero h1.in .team::after,html:not(.js) .hero h1 .team::after{transform:scaleX(1)}
-  .hero .sub{color:#D9EBDD;font-size:1rem;margin:16px auto 0;max-width:500px;text-wrap:pretty}
+  /* Pergunta: menor e mais leve que a manchete, em itálico, para não competir */
+  .hero .q{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(1.12rem,4.8vw,1.35rem);line-height:1.3;color:#F3EBD3;margin:14px auto 0;max-width:22em;text-wrap:balance}
+  .hero .sub{color:#D9EBDD;font-size:clamp(1.05rem,4.5vw,1.14rem);line-height:1.55;margin:14px auto 0;max-width:30em;text-wrap:pretty}
   .hero .sub b{color:#fff;font-weight:800}
-  .hero .cta-block{margin-top:20px}
+  .hero .seals{font-size:.86rem;font-weight:600}
+  @media(max-width:360px){.hero .tag{font-size:.68rem;letter-spacing:.1em}}
+  @media(min-width:760px){
+    .hero h1{font-size:clamp(3.2rem,5.4vw,4.3rem);margin-inline:calc((100% - min(94vw,1000px)) / 2)}
+    .hero h1 .line{display:inline-block;vertical-align:middle}
+    .hero h1 .lvs{padding:0}
+    .hero h1 .vs{margin:0 .35em}
+    .hero .q{margin-top:18px}
+    .hero h1 .vs::before,.hero h1 .vs::after{width:1.4em}
+    .hero .tag{font-size:.8rem}
+  }
+  .hero .cta-block{margin-top:24px}
   .hero-media{margin:30px auto 0;max-width:480px;position:relative;overflow:hidden;border-radius:24px 24px 0 0;box-shadow:0 -10px 60px -10px rgba(242,201,76,.35)}
   .hero-media img,.hero-media video{width:100%;aspect-ratio:4/5;object-fit:cover}
   .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,63,39,.35),transparent 22%);pointer-events:none}
@@ -154,25 +172,6 @@
     @keyframes depth{from{transform:scale(1.08) translateY(0)}to{transform:scale(1.08) translateY(7%)}}
   }
   .paused *,.paused::before,.paused::after{animation-play-state:paused!important}
-
-  /* ---------- Carrossel ---------- */
-  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  .carousel::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 76%;max-width:310px;scroll-snap-align:center;transition:transform .4s var(--ease),opacity .4s var(--ease)}
-  .slide.dim{transform:scale(.92) rotate(var(--r,-2deg));opacity:.55}
-  .slide:nth-child(even){--r:2deg}
-  .slide .shot{background:#fff;border:1px solid var(--line);border-radius:18px;aspect-ratio:2/3;overflow:hidden;box-shadow:0 18px 40px -24px rgba(14,52,31,.55)}
-  .slide .shot img{width:100%;height:100%;object-fit:contain}
-  .slide .shot.cover img{object-fit:cover}
-  .slide figcaption{font-size:.93rem;color:var(--muted);margin-top:12px;text-align:center;line-height:1.45}
-  .slide figcaption b{display:block;color:var(--night);font-family:var(--font-title);font-weight:600;font-size:1.02rem}
-  .lv{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;color:#fff;padding:3px 9px;border-radius:999px;margin-bottom:4px;text-transform:uppercase}
-  .lv.f{background:var(--green)} .lv.m{background:var(--gold-2)} .lv.d{background:var(--red)} .lv.e{background:var(--star-blue)}
-  .dots{display:flex;justify-content:center;gap:2px;margin-top:4px}
-  .dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:#D5C9AC;transition:width .3s var(--ease),background-color .3s}
-  .dots button.on::before{width:22px;background:var(--gold-2)}
-  .swipe-hint{text-align:center;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:2px}
 
   /* ---------- Quiz: baralho de cards reais ---------- */
   .quiz-wrap{max-width:360px;margin:0 auto}
@@ -341,13 +340,29 @@
   .summary span{background:rgba(255,255,255,.08);border:1px solid rgba(242,201,76,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700}
   .summary span.b{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:900;padding-left:24px;position:relative}
   .summary span.b::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--red-deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-  /* Blocos dentro do card Premium: os 4 bônus em destaque e o kit de auditório */
-  .plan .plus{border-radius:14px;padding:12px 14px 4px;margin:-6px 0 14px;background:#F6F1E4}
-  .plan .plus > b{display:block;font-family:var(--font-title);font-size:1.02rem;color:var(--night);margin-bottom:8px}
-  .plan .plus.gold{background:linear-gradient(135deg,#FCEFC4,#F5DE96);border:1px solid #E5C468}
-  .plan .plus.gold > b{color:var(--red-deep)}
-  .plan .plus ul{margin-bottom:10px}
-  .plan .stars li::before{content:"★";background:var(--red);color:var(--gold);font-size:.7rem}
+  /* Card Premium: três grupos com a mesma estrutura (rótulo + conteúdo), separados por linhas finas.
+     Só o grupo dos bônus ganha cor, para ser o destaque; o resto fica neutro. */
+  .plan .pimg.sq{max-width:240px}
+  .plan .pimg.sq img{aspect-ratio:1/1;border-radius:18px;box-shadow:0 16px 30px -18px rgba(0,0,0,.55)}
+  .inc{border-top:1px solid var(--line);margin:4px 0 14px}
+  .grp{padding:14px 0;border-bottom:1px solid var(--line)}
+  .grp h4{display:flex;align-items:center;gap:7px;font-family:var(--font-body);font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .grp p{font-size:.97rem;color:var(--text)}
+  .plus-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--night);color:var(--gold);font-size:.8rem;letter-spacing:0}
+  .mini-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0!important}
+  .plan .mini-list li{padding-left:16px;font-size:.92rem;line-height:1.3}
+  .plan .mini-list li::before{content:"";top:.45em;left:2px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .grp-bonus{margin:10px -10px 0;padding:14px 12px 12px;border:0;border-radius:16px;background:linear-gradient(160deg,#FFF6D8,#F9E6A8)}
+  .grp-bonus h4{color:var(--red-deep)}
+  .grp-bonus .plus-i{background:var(--red)}
+  .free{margin-left:auto;background:var(--green);color:#fff;font-size:.68rem;letter-spacing:.1em;padding:4px 9px;border-radius:999px}
+  .blist{list-style:none;counter-reset:b;display:grid;gap:7px;margin:0!important}
+  .plan .blist li{counter-increment:b;display:flex;align-items:baseline;gap:8px;padding-left:28px;font-size:.95rem;line-height:1.25}
+  .plan .blist li::before{content:counter(b);top:-1px;width:20px;height:20px;background:var(--gold);color:var(--red-deep);font-size:.72rem;box-shadow:inset 0 0 0 1.5px #C9952B}
+  .blist b{font-weight:800;color:var(--night)}
+  .blist small{margin-left:auto;white-space:nowrap;font-size:.78rem;font-weight:700;color:#8A6410}
+  .delta-line{text-align:center;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+  .delta-line b{color:var(--night)}
 
   /* ---------- Planos ---------- */
   .plans{display:grid;gap:26px;margin-top:34px}
@@ -374,7 +389,6 @@
   .plan li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#DDF0E3;color:var(--green);font-weight:900;font-size:.75rem;display:flex;align-items:center;justify-content:center}
   .plan li.no{color:#8A8C99}
   .plan li.no::before{content:"✕";background:#EEE9DD;color:#8A8C99}
-  .plan .delta{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:.92rem;margin-bottom:14px;text-align:center}
   .btn .two{display:flex;flex-direction:column;line-height:1.15}
   .btn .two small{font-size:.8rem;font-weight:800;text-transform:none;letter-spacing:0;opacity:.92;margin-top:3px}
   .btn{text-wrap:balance}
@@ -436,7 +450,6 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .js [data-reveal]{opacity:1;transform:none}
-    .slide.dim{transform:none;opacity:1}
   }
 </style>
 </head>
@@ -453,13 +466,14 @@
     <div class="lights" aria-hidden="true" data-reveal="fade" style="--t:0ms"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <svg class="star" data-reveal="fade" style="--t:0ms" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F2C94C" d="M50 0l7 38 43 12-43 12-7 38-7-38L0 50l43-12z"/><path fill="#FFF4C9" d="M50 22l4 24 24 4-24 4-4 24-4-24-24-4 24-4z"/></svg>
     <span class="tag" data-reveal="fade" style="--t:60ms">Jogo bíblico para a ceia em família</span>
-    <h1 data-reveal="fade" style="--t:0ms"><span class="line l1"><span><b class="team">As crianças</b></span></span><span class="line l2"><span><small>ou</small> <b class="team">os adultos?</b></span></span></h1>
-    <p class="sub" data-reveal style="--t:380ms"><b>100 perguntas sobre o nascimento de Jesus</b> em cards para imprimir em A4, com resposta e versículo em cada um. Divida a mesa em dois times e descubra na ceia.</p>
-    <div class="cta-block" data-reveal style="--t:460ms">
+    <h1 data-reveal="fade" style="--t:0ms" aria-label="Crianças vs. adultos"><span class="line l1"><span>Crianças</span></span> <span class="line lvs"><span class="vs">vs.</span></span> <span class="line l2"><span>Adu<span class="kern">l</span>tos</span></span></h1>
+    <p class="q" data-reveal style="--t:320ms">Quem sabe mais sobre o nascimento de Jesus?</p>
+    <p class="sub" data-reveal style="--t:400ms"><b>100 perguntas</b> com respostas e versículos. Divida a família em dois times, imprima em A4 e descubra quem conhece mais essa história!</p>
+    <div class="cta-block" data-reveal style="--t:470ms">
       <a class="btn btn-shine" href="#planos">Quero jogar na minha ceia <span class="arrow">→</span></a>
-      <div class="seals"><span>PDF no e-mail</span><span>Imprime em A4 hoje</span><span>Garantia de 7 dias</span></div>
+      <div class="seals"><span>PDF no e-mail</span><span>Imprima em A4</span><span>Garantia de 7 dias</span></div>
     </div>
-    <div class="hero-media" data-reveal="clip" style="--t:520ms">
+    <div class="hero-media" data-reveal="clip" style="--t:540ms">
       <!-- VÍDEO (opcional): troque a <img> por
            <video src="imagens-do-site/hero.mp4" poster="imagens-do-site/hero.webp" autoplay muted loop playsinline width="900" height="1125"></video> -->
       <img src="imagens-do-site/hero.webp" alt="Família reunida na ceia de Natal: o avô lê as perguntas, as crianças levantam a placa verde e os adultos a vermelha" width="900" height="1125" fetchpriority="high">
@@ -468,27 +482,8 @@
 </section>
 <div class="candy" aria-hidden="true"></div>
 
-<!-- 03 / DEMONSTRAÇÃO -->
-<section id="demonstracao">
-  <div class="wrap">
-    <span class="pill" data-reveal="fade">Páginas reais do PDF</span>
-    <h2 data-reveal>Veja os cards <em>por dentro</em></h2>
-    <p class="lead" data-reveal style="--d:1">Cards reais do PDF, em tamanho de leitura. Deslize para ver →</p>
-    <div class="carousel" data-carousel data-reveal style="--d:2">
-      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-facil.webp" alt="Card Fácil Nº 01: Em que cidade Jesus nasceu? Com alternativas e a resposta Belém, Lucas 2:4-7" width="600" height="894" loading="lazy"></div><figcaption><span class="lv f">Fácil · 1 ponto</span><b>36 cards para os pequenos</b>Pergunta, três alternativas e a resposta embaixo.</figcaption></figure>
-      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-medio.webp" alt="Card Médio Nº 01 sobre o recenseamento de César Augusto, com resposta e versículo" width="600" height="894" loading="lazy"></div><figcaption><span class="lv m">Médio · 2 pontos</span><b>36 cards que fazem os tios pensar</b>E as crianças também podem tirar desse monte.</figcaption></figure>
-      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-dificil.webp" alt="Card Difícil Nº 01: Quem era o governador da Síria no tempo do recenseamento?" width="600" height="894" loading="lazy"></div><figcaption><span class="lv d">Difícil · 3 pontos</span><b>28 cards para os adultos suarem</b>Cada um com o versículo para conferir na hora.</figcaption></figure>
-      <figure class="slide"><div class="shot cover"><img src="imagens-do-site/demo-estrela.webp" alt="Carta Estrela de Belém: a próxima pergunta da sua equipe vale pontos em dobro" width="600" height="894" loading="lazy"></div><figcaption><span class="lv e">Cartas Estrela</span><b>8 cartas que viram o jogo</b>Pontos em dobro, ajuda da vovó, escudo do pastor.</figcaption></figure>
-      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-folha.webp" alt="Folha A4 com 9 cards do nível Fácil e linhas de corte" width="900" height="1273" loading="lazy"></div><figcaption><b>9 cards por folha A4</b>Imprima, recorte nas linhas e o baralho está pronto.</figcaption></figure>
-      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-regras.webp" alt="Página de regras: como jogar, preparação, a rodada, crianças contra adultos e como imprimir" width="1000" height="1414" loading="lazy"></div><figcaption><b>Regras em 1 página</b>O apresentador lê, a equipe responde, passa ou repassa.</figcaption></figure>
-      <figure class="slide"><div class="shot"><img src="imagens-do-site/demo-verso.webp" alt="Página de versos coloridos para imprimir atrás dos cards" width="900" height="1272" loading="lazy"></div><figcaption><b>Versos coloridos</b>Imprima atrás de cada página e os cards ficam com cara de baralho.</figcaption></figure>
-    </div>
-    <div class="dots" data-dots></div>
-  </div>
-</section>
-
 <!-- INTERATIVO / QUIZ RELÂMPAGO — 3 cards reais do jogo -->
-<section class="dark sheet grain" id="quiz">
+<section class="dark grain" id="quiz">
   <div class="wrap">
     <span class="pill" data-reveal="fade">Desafio relâmpago</span>
     <h2 data-reveal>Você venceria <em>as crianças?</em></h2>
@@ -620,22 +615,22 @@
       <article class="gift" data-reveal="deal" style="--rot:-2deg">
         <div class="gpic"><span class="gtag">Bônus 1</span><img src="imagens-do-site/bonus-biblia-inteira.webp" alt="Vitrine ilustrativa do bônus Rodada Bíblia Inteira: capa do PDF e cards de perguntas" width="900" height="672" loading="lazy"></div>
         <div class="gprice"><span class="was">de <s>R$ 49,90</s></span><strong>Grátis hoje</strong></div>
-        <div class="txt"><p class="quote">“Acabaram as perguntas?”</p><h3>Rodada Bíblia Inteira: 50 cards</h3><p>Perguntas do Gênesis ao Apocalipse, com resposta e versículo, nos mesmos níveis do jogo. Misture no monte ou jogue de novo no Ano-Novo.</p><span class="gseal">20 Fáceis · 18 Médias · 12 Difíceis</span></div>
+        <div class="txt"><p class="quote">“Acabaram as perguntas?”</p><h3>Rodada Bíblia Inteira: 50 cards</h3><p>Perguntas do Gênesis ao Apocalipse, com resposta e versículo.</p><span class="gseal">20 Fáceis · 18 Médias · 12 Difíceis</span></div>
       </article>
       <article class="gift" data-reveal="deal" style="--rot:2deg">
         <div class="gpic"><span class="gtag">Bônus 2</span><img src="imagens-do-site/bonus-quem-sou-eu.webp" alt="Vitrine ilustrativa do bônus Quem Sou Eu?: capa do PDF e cartas de personagens" width="900" height="672" loading="lazy"></div>
         <div class="gprice"><span class="was">de <s>R$ 37,90</s></span><strong>Grátis hoje</strong></div>
-        <div class="txt"><p class="quote">“E os pequenos que ainda não leem?”</p><h3>Quem Sou Eu? 27 personagens bíblicos</h3><p>Três pistas por carta, da mais difícil para a mais fácil. Acertou na 1ª, 3 pontos; na 2ª, 2; na 3ª, 1. Basta ouvir.</p><span class="gseal">27 personagens</span></div>
+        <div class="txt"><p class="quote">“E os pequenos que ainda não leem?”</p><h3>Quem Sou Eu? 27 personagens bíblicos</h3><p>Três pistas por carta: basta ouvir e adivinhar.</p><span class="gseal">27 personagens</span></div>
       </article>
       <article class="gift" data-reveal="deal" style="--rot:-2.5deg">
         <div class="gpic"><span class="gtag">Bônus 3</span><img src="imagens-do-site/bonus-mito-ou-verdade.webp" alt="Vitrine ilustrativa do bônus Mito ou Verdade do Natal: capa do PDF e cards" width="900" height="672" loading="lazy"></div>
         <div class="gprice"><span class="was">de <s>R$ 19,90</s></span><strong>Grátis hoje</strong></div>
-        <div class="txt"><p class="quote">“Quem aqui se acha especialista?”</p><h3>Mito ou Verdade do Natal: 27 cards</h3><p>“Tinha um boi e um burrinho na manjedoura?” “Os magos se chamavam Gaspar, Melchior e Baltasar?” Rodada relâmpago, com a explicação e onde conferir.</p><span class="gseal">27 cards</span></div>
+        <div class="txt"><p class="quote">“Quem aqui se acha especialista?”</p><h3>Mito ou Verdade do Natal: 27 cards</h3><p>“Tinha um boi e um burrinho na manjedoura?” Rodada relâmpago, com a explicação.</p><span class="gseal">27 cards</span></div>
       </article>
       <article class="gift" data-reveal="deal" style="--rot:1.5deg">
         <div class="gpic"><span class="gtag">Bônus 4</span><img src="imagens-do-site/bonus-roteiro-ceia.webp" alt="Vitrine ilustrativa do bônus Roteiro da Ceia em Família: capa do PDF e cartões da história do Natal" width="900" height="672" loading="lazy"></div>
         <div class="gprice"><span class="was">de <s>R$ 29,90</s></span><strong>Grátis hoje</strong></div>
-        <div class="txt"><p class="quote">“Como falar de Jesus sem parecer aula?”</p><h3>Roteiro da Ceia em Família</h3><p>A noite em 5 momentos, a história do Natal em 6 cartões para as crianças lerem, uma oração curta e uma rodada de gratidão.</p><span class="gseal">pronto para seguir</span></div>
+        <div class="txt"><p class="quote">“Como falar de Jesus sem parecer aula?”</p><h3>Roteiro da Ceia em Família</h3><p>A noite em 5 momentos, com a história do Natal para as crianças lerem e uma oração.</p><span class="gseal">pronto para seguir</span></div>
       </article>
     </div>
     <div class="gtotal" data-reveal="scale">
@@ -659,30 +654,35 @@
     <div class="plans">
       <div class="plan featured" data-reveal style="--t:80ms">
         <span class="badge">Recomendado</span>
-        <div class="pimg"><img src="imagens-do-site/mockup-premium-completo.webp" alt="Ilustração do Kit Premium completo: o jogo, os 4 bônus, prendas, placar, placas PASSA e REPASSA e certificado" width="928" height="1152" loading="lazy"><small style="display:block;text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">Imagem ilustrativa · você recebe em PDF</small></div>
+        <div class="pimg sq"><img src="imagens-do-site/mockup-premium-completo.webp" alt="Ilustração do Kit Premium completo: o jogo, os 4 bônus, prendas, placar, placas PASSA e REPASSA e certificado" width="720" height="720" loading="lazy"></div>
         <div class="pname">Kit Premium</div>
         <div class="price"><small>R$</small>19,90</div>
         <div class="billing">pagamento único</div>
-        <ul>
-          <li>Tudo do Básico: 100 perguntas, 8 Cartas Estrela, regras e versos</li>
-        </ul>
-        <div class="plus"><b>+ kit de auditório</b>
-          <ul>
-            <li>27 prendas para quem errar</li>
-            <li>Placar da Família</li>
-            <li>Placas PASSA e REPASSA</li>
-            <li>Certificado dos Campeões</li>
-          </ul>
+        <div class="inc">
+          <div class="grp">
+            <h4>O jogo completo</h4>
+            <p>100 perguntas, 8 Cartas Estrela, regras e versos</p>
+          </div>
+          <div class="grp">
+            <h4><span class="plus-i">+</span> Kit de auditório</h4>
+            <ul class="mini-list">
+              <li>27 prendas</li>
+              <li>Placar da Família</li>
+              <li>Placas PASSA e REPASSA</li>
+              <li>Certificado dos Campeões</li>
+            </ul>
+          </div>
+          <div class="grp grp-bonus">
+            <h4><span class="plus-i">+</span> 4 bônus <span class="free">grátis</span></h4>
+            <ol class="blist">
+              <li><b>Rodada Bíblia Inteira</b><small>50 cards</small></li>
+              <li><b>Quem Sou Eu?</b><small>27 personagens</small></li>
+              <li><b>Mito ou Verdade do Natal</b><small>27 cards</small></li>
+              <li><b>Roteiro da Ceia em Família</b><small>roteiro</small></li>
+            </ol>
+          </div>
         </div>
-        <div class="plus gold"><b>+ 4 bônus</b>
-          <ul class="stars">
-            <li>Bônus 1 · Rodada Bíblia Inteira: 50 cards</li>
-            <li>Bônus 2 · Quem Sou Eu? 27 personagens</li>
-            <li>Bônus 3 · Mito ou Verdade do Natal: 27 cards</li>
-            <li>Bônus 4 · Roteiro da Ceia em Família</li>
-          </ul>
-        </div>
-        <div class="delta">Por mais <b>R$ 9,90</b> você leva as prendas, o placar, as placas, o certificado e os 4 bônus (+104 cards e o roteiro da ceia).</div>
+        <p class="delta-line"><b>R$ 9,90 a mais</b> que o Básico, com o kit de auditório e os 4 bônus.</p>
         <a class="btn btn-shine" href="https://pay.cakto.com.br/xxi6gj3_1408001"><span class="two">Quero o Kit Premium<small>R$ 19,90 · pagamento único</small></span></a>
       </div>
       <div class="plan" data-reveal style="--t:160ms">
@@ -830,34 +830,6 @@
     }, { threshold: 0.6 });
     document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
   }
-
-  // Carrossel: indicadores e destaque do slide central
-  document.querySelectorAll('[data-carousel]').forEach(function (car) {
-    var dots = car.parentElement.querySelector('[data-dots]');
-    var slides = [].slice.call(car.children);
-    slides.forEach(function (s, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Ver amostra ' + (i + 1));
-      b.addEventListener('click', function () { car.scrollTo({ left: s.offsetLeft - (car.clientWidth - s.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); });
-      dots.appendChild(b);
-    });
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var center = car.scrollLeft + car.clientWidth / 2, best = 0, bestD = Infinity;
-      slides.forEach(function (s, i) {
-        var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      var scrolls = car.scrollWidth > car.clientWidth + 4;
-      slides.forEach(function (s, i) { s.classList.toggle('dim', scrolls && i !== best); });
-      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === best); });
-    }
-    car.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  });
 
   // ===== Quiz relâmpago: 3 cards reais =====
   document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
